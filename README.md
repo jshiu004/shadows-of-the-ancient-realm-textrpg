@@ -1,5 +1,5 @@
 # Shadows of the Ancient Realm
-** Authors: Zexuan Wang, Andy Payan, Parsa Tehrani, Justin Shiu**
+**Authors: Zexuan Wang, Andy Payan, Parsa Tehrani, Justin Shiu**
 > 
 > https://github.com/apaya22
 > 
