@@ -47,7 +47,10 @@ The output will display "_characterName_ walks down the right path". User action
 > Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
 
 ## Class Diagram
-![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940386/ba9ed947-2800-457e-b742-3a55892b87c7)
+![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940386/fc469449-cc47-4e1e-932a-f588e034b25c)
+For this UML Diagram, we focused on the creation of the user character and the enemies the user will face. 
+>**Use_Skills(Struct)** This is a simple struct that will contain an array of 4 strings holding attack names that each character will be able to use, inside the struct we have functions of multiple attacks having the parameters of a user character, enemy character, and attack name to be used
+
 
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
