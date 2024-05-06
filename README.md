@@ -40,19 +40,26 @@ The output will display "_characterName_ walks down the right path". User action
 ## User Interface Specification
  > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
 
-### Navigation Diagram
+### Navigation Diagram(Parsa/Justin)
 > Draw a diagram illustrating how the user can navigate from one screen to another. Here is an [example](https://creately.com/diagram/example/ikfqudv82/user-navigation-diagram-classic?r=v). It can be useful to label each symbol that represents a screen so that you can reference the screens in the next section or the rest of the document if necessary. Give a brief description of what the diagram represents.
 
-### Screen Layouts
+### Screen Layouts(Parsa/Justin)
 > Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
 
-## Class Diagram
-![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940386/fc469449-cc47-4e1e-932a-f588e034b25c)
+## Class Diagram(Andy/Z)
+![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940386/e4719c26-086a-4b23-acb4-e977e583e9c4)
+
+>
 For this UML Diagram, we focused on the creation of the user character and the enemies the user will face, as for this project we will be making use of more functions than classes and structs.
 >
 **Use_Skills(Struct)** This is a simple struct that will contain an array of 4 strings holding attack names that each character will be able to use, inside the struct we have functions of multiple attacks having the parameters of a user character, enemy character, and attack name to be used
->**Character(class)**
-
+>
+**Character(class)** This is an abstract base character class that the user and enemy characters will inherit from. This class contains definitions for functions that inherited character must have. Every character has an array holding 4 strings for their skills, name, health value, strength value, defense value, and speed value. Along with this all classes that inherit from character must have append and get functions for these values. 
+>
+**User_Character(class)** This is a class that inherits character class This class contains functions and values that are inherited from character. Every user_character will have an array of size 4 holding strings of item names along with current gold xp, and level. Each user character will also have its own constructor, append and get functions for current xp, gold, and items, and a level-up function.
+>
+**Enemy_Character(class)** This is a class that inherits character class This class contains functions and values that are inherited from character. Every enemy character will have a value for dropped gold and XP. Each enemy character will also have its own constructor, append and get functions for their xp and gold values.
+>
 
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
