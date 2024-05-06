@@ -48,8 +48,8 @@ The output will display "_characterName_ walks down the right path". User action
 
 ## Class Diagram
 ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940386/fc469449-cc47-4e1e-932a-f588e034b25c)
-For this UML Diagram, we focused on the creation of the user character and the enemies the user will face. 
->**Use_Skills(Struct)** This is a simple struct that will contain an array of 4 strings holding attack names that each character will be able to use, inside the struct we have functions of multiple attacks having the parameters of a user character, enemy character, and attack name to be used
+For this UML Diagram, we focused on the creation of the user character and the enemies the user will face, as for this project we will be making use of more functions that classes and structs.
+**Use_Skills(Struct)** This is a simple struct that will contain an array of 4 strings holding attack names that each character will be able to use, inside the struct we have functions of multiple attacks having the parameters of a user character, enemy character, and attack name to be used
 
 
  > ## Phase III
