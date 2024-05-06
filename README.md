@@ -27,16 +27,10 @@ The output will display "_characterName_ walks down the right path". User action
 -All of the displays would be through text, however, we are going to aim for a dynamic approach where live user inputs will result in live outputs. In addition, since this would be a text-turned-based RPG we will aim to have the user's actions affect the storyline. The story will be linear as the character starts in a town and ventures to an ancient realm to defeat the big evil, but throughout the story, we will prompt the user to choose certain actions that will result in a different ending or acquire certain items. For example, if the user chooses to help the poor man he will be rewarded with a legendary sword, or the user can save his money. After everything is put together we should have a playable text-turned-based RPG with an amazing story that is reflected upon the user's actions. 
 
  > ## Phase II
- > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
- > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
- > * Complete your first *sprint planning* meeting to plan out the next 7 days of work.
- >   * Break down the "Epics" into smaller actionable user stories (i.e. smaller development tasks). Convert them into issues and assign them to team members. Place these in the `TODO` column (aka Sprint Backlog).
- >   * These cards should represent roughly 7 days worth of development time for your team. Then, once the sprint is over you should be repeating these steps to plan a new sprint, taking you until your second scrum meeting with the reader in phase III.
- > * Schedule two check-ins using Calendly. Both time slots should be during your lab on week 6. Your entire team must be present for both check-ins.
- >   * The first check-in needs to be scheduled with your lab TA. During that meeting, you will discuss your project design/class diagram from phase II.
- >   * The second check-in should be scheduled with a reader. During that meeting you will discuss:
- >     * The tasks you are planning for the first sprint
- >     * How work will be divided between the team members
+>
+**TA CHECK-IN TIME: 9:40am - 9:50am, Friday, May 10, 2024**
+>
+**GRADER CHECK-IN TIME: 10:00am - 10:15am, Friday, May 10, 2024**
 ## User Interface Specification
  > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
 
