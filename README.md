@@ -76,6 +76,12 @@ The enemy will respond with an action of their own
 
 This is shown when the story ends and you have won
 
+**Losing Screen**
+
+<img width="303" alt="Screenshot 2024-05-06 at 9 24 20 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/6ecd2a7b-ce0d-403f-a1e9-2a3cdb51161c">
+
+This is shown when the you die in battle and you lose the game
+
 
 
 
