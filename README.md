@@ -58,6 +58,13 @@ This is the storyline screen which will output text regarding the storyline
 
 This is where the player will select an action
 
+**Possible actions**
+
+<img width="615" alt="Screenshot 2024-05-06 at 9 19 31 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/a0e6c7a9-882c-4bd0-819b-493618f599d8">
+
+Here are the different actions the user can select
+
+
 
 
 
