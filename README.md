@@ -40,7 +40,11 @@ The output will display "_characterName_ walks down the right path". User action
 This Navigation Diagram represents the path users can take in this project. Each choice leads to the next step in the program. The user chooses a character and then the story starts. Once the story starts, there will be actions that the user can choose from to progress in the story. Eventually, the story will come to an end and the program will finish.
 
 ### Screen Layouts(Parsa/Justin)
-> Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
+**Welcome Screen**
+<img width="325" alt="Screenshot 2024-05-06 at 9 06 51 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/0631a4ae-319b-449c-9b46-c8b49267932b">
+This is the welcome screen where user is prompted to select a character for the game. They will pick the character and that will be their role for the rest of the game
+
+
 
 ## Class Diagram(Andy/Z)
 ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940386/e4719c26-086a-4b23-acb4-e977e583e9c4)
