@@ -52,6 +52,13 @@ This is the welcome screen where user is prompted to select a character for the 
 
 This is the storyline screen which will output text regarding the storyline
 
+**User action selection**
+
+<img width="331" alt="Screenshot 2024-05-06 at 9 16 51 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/2c8419b1-af2a-4e22-9f56-0a8d8fc04643">
+
+This is where the player will select an action
+
+
 
 
 
