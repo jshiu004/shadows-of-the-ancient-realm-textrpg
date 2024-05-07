@@ -70,6 +70,13 @@ Here are the different actions the user can select
 
 The enemy will respond with an action of their own
 
+**Winning Screen**
+
+<img width="346" alt="Screenshot 2024-05-06 at 9 23 12 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/0bb09b7d-d60f-4beb-86d8-ada715834452">
+
+This is shown when the story ends and you have won
+
+
 
 
 
