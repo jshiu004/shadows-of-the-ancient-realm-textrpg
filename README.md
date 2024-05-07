@@ -46,6 +46,14 @@ This Navigation Diagram represents the path users can take in this project. Each
 
 This is the welcome screen where user is prompted to select a character for the game. They will pick the character and that will be their role for the rest of the game
 
+**Storyline text**
+
+<img width="210" alt="Screenshot 2024-05-06 at 9 14 14 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/fc59ca61-7a95-45bd-8d0c-0bf9fce4ec31">
+
+This is the storyline screen which will output text regarding the storyline
+
+
+
 
 
 ## Class Diagram(Andy/Z)
