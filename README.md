@@ -35,9 +35,9 @@ The output will display "_characterName_ walks down the right path". User action
  > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
 
 ### Navigation Diagram(Parsa/Justin)
-This Navigation Diagram represents the path users can take in this project. Each choice leads to the next step in the program. The user chooses a character and then the story starts. Once the story starts, there will be actions that the user can choose from to progress in the story. Eventually, the story will come to an end and the program will finish.
+![Screenshot 2024-05-06 193338](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165938580/391ee0ef-a186-4ee5-8b6c-ee9d6434f794)
 
-> Draw a diagram illustrating how the user can navigate from one screen to another. Here is an [example](https://creately.com/diagram/example/ikfqudv82/user-navigation-diagram-classic?r=v). It can be useful to label each symbol that represents a screen so that you can reference the screens in the next section or the rest of the document if necessary. Give a brief description of what the diagram represents.
+This Navigation Diagram represents the path users can take in this project. Each choice leads to the next step in the program. The user chooses a character and then the story starts. Once the story starts, there will be actions that the user can choose from to progress in the story. Eventually, the story will come to an end and the program will finish.
 
 ### Screen Layouts(Parsa/Justin)
 > Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
