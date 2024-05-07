@@ -32,7 +32,6 @@ The output will display "_characterName_ walks down the right path". User action
 >
 **GRADER CHECK-IN TIME: 10:00am - 10:15am, Friday, May 10, 2024**
 ## User Interface Specification
- > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
 
 ### Navigation Diagram(Parsa/Justin)
 ![Screenshot 2024-05-06 193338](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165938580/391ee0ef-a186-4ee5-8b6c-ee9d6434f794)
