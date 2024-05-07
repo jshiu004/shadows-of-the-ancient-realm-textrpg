@@ -64,6 +64,13 @@ This is where the player will select an action
 
 Here are the different actions the user can select
 
+**Enemy Response**
+
+<img width="493" alt="Screenshot 2024-05-06 at 9 21 01 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/e11f641c-1488-4d25-a9c2-772d2b6d6582">
+
+The enemy will respond with an action of their own
+
+
 
 
 
