@@ -41,7 +41,9 @@ This Navigation Diagram represents the path users can take in this project. Each
 
 ### Screen Layouts(Parsa/Justin)
 **Welcome Screen**
+
 <img width="325" alt="Screenshot 2024-05-06 at 9 06 51 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940170/0631a4ae-319b-449c-9b46-c8b49267932b">
+
 This is the welcome screen where user is prompted to select a character for the game. They will pick the character and that will be their role for the rest of the game
 
 
