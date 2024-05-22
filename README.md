@@ -113,7 +113,7 @@ This is shown when the you die in battle and you lose the game
 >
 ><img width="826" alt="Screenshot 2024-05-21 at 5 48 14 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/747ed5d7-a10f-479c-94c7-465c74947013">
 
-**Enemy_Character(class)** This is a class that inherits character class This class contains functions and values that are inherited from character. Every enemy character will have a value for dropped gold and XP. Each enemy character will also have its own constructor, append and get functions for their xp and gold values.
+**Enemy_Character(class)** This is a class that inherits character class This class contains functions and values that are inherited from character. Every enemy character will have a value for dropped gold and XP. Each enemy character will also have its own constructor, append and get functions for their xp and gold values. Different enemies will derive from the enemy class. This will allow for easier creation of enemies. Each enemy will come with thier unique rank, name, skills, and constructor. In additon each subenemy will work like the subcharacter classes excpet will not be controlled by the user during comabt. 
 >
 
  > ## Phase III
