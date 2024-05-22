@@ -94,6 +94,7 @@ This is shown when the you die in battle and you lose the game
 
 >
 **Drivers** We have implemented different Driver classes for our design and game.
+>
 >**Game_Driver** With that, we have the Game_Driver class that will hold a pointer to the user's character, Story_Driver, Battle_Driver, and Spire_Driver. This driver is used to start/end the game. In addition, Game_Driver will use aggregation with Story_Driver, Battle_Driver, and Spire_Driver as if the game is destroyed the story battle and spire stage should be as well. 
 >**Story_Driver** The Story-Driver class will drive the storyline of the game before the actual spire stages of the game. This class will mainly be used to output to the terminal while taking user inputs for story responses. With those inputs, we will then again output new story text. This class will also move through the story until we reach the spire stages.
 >**Battle_Driver** The Battle-Driver class will drive the combat during the spire stages of the game. This class will only be used to manage combat between the user character and an enemy. If combat starts, it will end when one character reaches zero health. If the user dies then the game ends, if the enemy dies the character shall be rewarded with gold and XP. This class will also manage outputs to the console regarding combat such as asking for which attack to use and the outcome of attacks.
