@@ -90,7 +90,7 @@ This is shown when the you die in battle and you lose the game
 
 
 ## Class Diagram(Andy/Z)
-![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165940386/e4719c26-086a-4b23-acb4-e977e583e9c4)
+<img width="1073" alt="Screenshot 2024-05-21 at 5 03 35 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/342df133-7f2d-479e-bbab-f05b23b6e87b">
 
 >
 For this UML Diagram, we focused on the creation of the user character and the enemies the user will face, as for this project we will be making use of more functions than classes and structs.
