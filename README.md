@@ -113,8 +113,17 @@ This is shown when the you die in battle and you lose the game
 >
 ><img width="826" alt="Screenshot 2024-05-21 at 5 48 14 PM" src="https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/747ed5d7-a10f-479c-94c7-465c74947013">
 
-**Enemy_Character(class)** This is a class that inherits character class This class contains functions and values that are inherited from character. Every enemy character will have a value for dropped gold and XP. Each enemy character will also have its own constructor, append and get functions for their xp and gold values. Different enemies will derive from the enemy class. This will allow for easier creation of enemies. Each enemy will come with thier unique rank, name, skills, and constructor. In additon each subenemy will work like the subcharacter classes excpet will not be controlled by the user during comabt. 
+**Enemy_Character(class)** This is a class that inherits character class This class contains functions and values that are inherited from character. Every enemy character will have a value for dropped gold and XP. Each enemy character will also have its own constructor, append and get functions for their xp and gold values. Different enemies will derive from the enemy class. This will allow for easier creation of enemies. Each enemy will come with thier unique rank, name, skills, and constructor. In additon each subenemy will work like the subcharacter classes excpet will not be controlled by the user during combat. 
 >
+**S.O.L.I.D Principles**
+>
+**Open Closed Principle** We used OCP for our character classes. This was done by having the Character class as the head class, then User_Character and Enemy_Character inherited from the Character class. Then with User/Enenmy_Character, we have separate classes that are the actual playable and useable characters. The relationship here is User/Enenmy_Character extends the Character class via inheritance/polymorphism. Then each user/enemy such as Knight or Diallos shares compositions with the User/Enenmy_Character class. To make each character we made a whole new class rather than edit the existing class. The way of this structure we allow new functionality to be added with changing existing functions.
+>
+**Liskov's Substitution Principle** We used LSP in our character class, via our sub-character classes behaving like the base class. In addition, the character class is meant to be replaceable with their subtypes without affecting correctness. We also used LSP in our Driver classes as each driver class in theory behaves like the game driver. These drivers essentially start a section of the game, progress through, then end.
+>
+**Interface Segregation Principle** We used ISP in our character and driver classes as these classes do have to implement interfaces that they do not use. In addition, the subclasses do not have empty functions from their base classes.
+
+
 
  > ## Phase III
  **New Class Diagram along with description and solid principles are added in phase2 section, along will full class diagram attached in the files portion**
