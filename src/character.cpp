@@ -1,10 +1,10 @@
 #include "../header/character.hpp"
 
-Character::Character(const string& name, double health, double strength, double defense, double speed){
+Character::Character(const string& name, double health, double strength, double wisdom, double defense, double speed){
     this->name = name;
-    currentHealth = health;
-    maxHealth = 100;
+    this->currentHealth = health;
     this->strength = strength;
+    this->wisdom = wisdom;
     this->defense = defense;
     this->speed = speed;
 }
@@ -13,9 +13,9 @@ void Character::appendCurrentHealth(const double& health){
     currentHealth += health;
 }
 
-void Character::appendMaxHealth(const double& health){
-    maxHealth += health;
-}
+// void Character::appendMaxHealth(const double& health){
+//     maxHealth += health;
+// }
 
 void Character::appendStrength(const double& strength) {
     this->strength += strength;
@@ -37,9 +37,9 @@ double Character::getHealth(){
     return currentHealth;
 }
 
-double Character::getMaxHealth() {
-    return maxHealth;
-}
+// double Character::getMaxHealth() {
+//     return maxHealth;
+// }
 
 double Character::getStrength() {
     return strength;
