@@ -1,27 +1,16 @@
-#ifndef CHARACTER_HPP
-#define CHARACTER_HPP
-#include <string>
+#ifndef ENEMYCHARACTER_HPP
+#define ENEMYCHARACTER_HPP
 #include "character.hpp"
-using namespace std;
 
-class enemyCharacter: public Character {
+class EnemyCharacter: public Character {
     private:
         int currentXp, currentGold;
     public:
-        enemyCharacter(const string& name, double health, double strength, double defense, double speed, double droppedGold, double droppedXp);
+        EnemyCharacter(const string& name, double health, double strength, double wisdom, double defense, double speed, double droppedGold, double droppedXp);
         int getDroppedXp();
         int getDroppedGold();
         void appendDroppedXp(const int& xp);
         void appendDroppedGold(const int& gold);
-}
-
-
-
-
-
-
-
-
-
+};
 
 #endif

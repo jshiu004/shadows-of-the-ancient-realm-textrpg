@@ -1,14 +1,10 @@
 #include "../header/userCharacter.hpp"
 
-UserCharacter::UserCharacter(const string& name, double health, double strength, double defense, double speed, int gold, int xp){
-    Character(name, health, strength, defense, speed);
+UserCharacter::UserCharacter(const string& name, double health, double strength, double wisdom, double defense, double speed, int gold, int xp)
+    : Character(name, health, strength, wisdom, defense, speed), currentGold(gold), currentXp(xp), currentLevel(1), maxHealth(100) {
     for(int i = 0; i < 8; i++) {
         userItems[i] = "";
     }
-    currentGold = gold;
-    currentXp = xp;
-    currentLevel = 1;
-    
 }
 
 void UserCharacter::appendXP(const int& xp){
@@ -49,4 +45,12 @@ void UserCharacter::removeItem(const string& itemName){
             userItems[i] = "";
         }
     }
+}
+
+void UserCharacter::appendMaxHealth(const double& health){
+    maxHealth += health;
+}
+
+double UserCharacter::getMaxHealth() {
+    return maxHealth;
 }

@@ -1,20 +1,18 @@
-#include "../header/enemyCharacter.hpp";
+#include "../header/EnemyCharacter.hpp";
 
 
-enemyCharacter::enemyCharacter(const string& name, double health, double strength, double defense, double speed, double droppedGold, double droppedXp) {
-    Character(name, health, strength, defense, speed);
-    currentGold = droppedGold;
-    currentXp = droppedXp;
+EnemyCharacter::EnemyCharacter(const string& name, double health, double strength, double wisdom, double defense, double speed, double droppedGold, double droppedXp)
+    : Character(name, health, strength, wisdom, defense, speed), currentGold(droppedGold), currentXp(droppedXp) {
 }
-int enemyCharacter::getDroppedXp() {
+int EnemyCharacter::getDroppedXp() {
     return currentXp;
 }
-int enemyCharacter::getDroppedGold() {
+int EnemyCharacter::getDroppedGold() {
     return currentGold;
 }
-void enemyCharacter::appendDroppedXp(const int& xp) {
+void EnemyCharacter::appendDroppedXp(const int& xp) {
     currentXp += xp;
 }
-void appendDroppedGold(const int& gold) {
+void EnemyCharacter::appendDroppedGold(const int& gold) {
     currentGold += gold;
 }
