@@ -1,5 +1,4 @@
-
-#include "../header/EnemyCharacter.hpp"
+#include "../header/enemyCharacter.hpp"
 
 
 
