@@ -1,4 +1,6 @@
-#include "../header/EnemyCharacter.hpp";
+
+#include "../header/EnemyCharacter.hpp"
+
 
 
 EnemyCharacter::EnemyCharacter(const string& name, double health, double strength, double wisdom, double defense, double speed, double droppedGold, double droppedXp)

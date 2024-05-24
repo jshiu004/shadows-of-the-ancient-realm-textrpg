@@ -8,7 +8,6 @@ class UserCharacter : public Character {
         int currentLevel, currentXp, currentGold;
         double maxHealth;
 
-
     public:
         UserCharacter(const string& name, double health, double strength, double widsom, double defense, double speed, int gold, int xp);
         void appendXP(const int& xp);
@@ -23,6 +22,6 @@ class UserCharacter : public Character {
         void appendMaxHealth(const double& health);
 };
 
-#endif
 
+#endif
 
