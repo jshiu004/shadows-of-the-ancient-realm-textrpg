@@ -6,10 +6,10 @@ using namespace std;
 class Character {
     private: 
         string name;
-        double currentHealth, maxHealth, wisdom, strength, defense, speed;
+        double currentHealth, wisdom, strength, defense, speed,wisdom;
 
     public:
-        Character(const string& name, double health, double strength, double defense, double speed);
+        Character(const string& name, double health, double strength, double wisdom, double defense, double speed);
         void appendCurrentHealth(const double& health);
         void appendMaxHealth(const double& health);
         void appendStrength(const double& strength);
