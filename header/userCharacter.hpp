@@ -7,7 +7,6 @@ class UserCharacter : public Character {
         string userItems[8];
         int currentLevel, currentXp, currentGold;
         double maxHealth;
-        
 
     public:
         UserCharacter(const string& name, double health, double strength, double widsom, double defense, double speed, int gold, int xp);
@@ -25,3 +24,4 @@ class UserCharacter : public Character {
 
 
 #endif
+

@@ -24,10 +24,4 @@ class Character {
         double getSpeed();
 };
 
-
-
-
-
-
-
 #endif
