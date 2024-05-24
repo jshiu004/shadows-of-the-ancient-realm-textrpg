@@ -23,5 +23,6 @@ class UserCharacter : public Character {
         void appendMaxHealth(const double& health);
 };
 
-
 #endif
+
+
