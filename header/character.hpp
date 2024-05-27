@@ -6,7 +6,7 @@ using namespace std;
 class Character {
     private: 
         string name;
-        double currentHealth, wisdom, strength, defense, speed,wisdom;
+        double currentHealth, wisdom, strength, defense, speed;
 
     public:
         Character(const string& name, double health, double strength, double wisdom, double defense, double speed);
