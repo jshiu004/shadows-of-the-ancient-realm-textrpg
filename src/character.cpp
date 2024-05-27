@@ -56,3 +56,7 @@ double Character::getDefense() {
 double Character::getSpeed() {
     return speed;
 }
+
+string Character::getName() {
+    return name;
+}
