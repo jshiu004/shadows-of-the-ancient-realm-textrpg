@@ -16,6 +16,7 @@ class Character {
         void appendWisdom(const double& wisdom);
         void appendDefense(const double& defense);
         void appendSpeed(const double& speed);
+        string getName();
         double getHealth();
         //double getMaxHealth();
         double getStrength();
