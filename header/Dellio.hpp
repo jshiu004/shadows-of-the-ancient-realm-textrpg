@@ -1,5 +1,5 @@
 #ifndef DELLIO_HPP
-#define DELLIO
+#define DELLIO_HPP
 #include "userCharacter.hpp"
 #include "enemyCharacter.hpp"
 
