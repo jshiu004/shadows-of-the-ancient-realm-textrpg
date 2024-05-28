@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class Dellio : public EnemyCharacter {
-    private:
-        string enemyRank;
     public:
-        Dellio(const string& name);
+        Dellio(const string& name, const string& enemyRank);
         void netherBlade(UserCharacter& userChar);
         void inferno(UserCharacter& userChar);
         void rainOfFire(UserCharacter& userChar);

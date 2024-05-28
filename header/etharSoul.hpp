@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class etharSoul: public EnemyCharacter{
-    private:
-        string enemyRank;
     public:
-        etharSoul(const string& name);
+        etharSoul(const string& name, const string& enemyRank);
         void Agony(UserCharacter& userChar);
         
 };

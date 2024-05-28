@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class Archer: public UserCharacter{
-    private:
-        string className;
     public:
-        Archer(const string& name);
+        Archer(const string& userName, const string& className);
         void explosvieBolt(EnemyCharacter& enemyChar);
         void piercingArrow(EnemyCharacter& enemyChar);
         void Volley(EnemyCharacter& enemyChar);

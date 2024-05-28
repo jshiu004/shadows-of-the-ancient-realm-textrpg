@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class VoidWalker : public EnemyCharacter {
-    private:
-        string enemyRank;
     public:
-        VoidWalker(const string& name);
+        VoidWalker(const string& name, const string& enemyRank);
         void corruption(UserCharacter& userChar);
         void energyDrain(UserCharacter& userChar);
         

@@ -1,7 +1,8 @@
 #include "../header/Knight.hpp"
 
 //(name, health, strength, wisdom, defense, speed, gold, xp )
-Knight::Knight(string userName) : UserCharacter(userName, 100, 6, 1, 6, 1, 0, 0), className("Knight") {}
+Knight::Knight(const string& userName, const string& className) 
+    : UserCharacter(userName, "Knight", 100, 6, 1, 6, 1, 0, 0) {}
 
 
 void Knight::slash(EnemyCharacter& enemyChar) {

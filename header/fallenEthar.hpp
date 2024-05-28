@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class fallenEthar: public EnemyCharacter{
-    private:
-        string enemyRank;
     public:
-        fallenEthar(const string& name);
+        fallenEthar(const string& name, const string& enemyRank);
         void lightStrike(UserCharacter& userChar);
         void darkStrike(UserCharacter& userChar);
         

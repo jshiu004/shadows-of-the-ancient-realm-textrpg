@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class Voidling : public EnemyCharacter {
-    private:
-        string enemyRank;
     public:
-        Voidling(const string& name);
+        Voidling(const string& name, const string& enemyRank);
         void voidBite(UserCharacter& userChar);
         
         

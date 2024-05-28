@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class Diallos: public EnemyCharacter{
-    private:
-        string enemyRank;
     public:
-        Diallos(const string& name);
+        Diallos(const string& name, const string& enemyRank);
         void Hellfire(UserCharacter& userChar);
         void nullSphere(UserCharacter& userChar);
         void blackDeath(UserCharacter& userChar);

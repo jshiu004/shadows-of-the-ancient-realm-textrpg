@@ -2,7 +2,7 @@
 
 
 
-EnemyCharacter::EnemyCharacter(const string& name, double health, double strength, double wisdom, double defense, double speed, int droppedGold, int droppedXp)
+EnemyCharacter::EnemyCharacter(const string& name, const string& enemyRank, double health, double strength, double wisdom, double defense, double speed, int droppedGold, int droppedXp)
     : Character(name, health, strength, wisdom, defense, speed), currentGold(droppedGold), currentXp(droppedXp) {
 }
 int EnemyCharacter::getDroppedXp() {

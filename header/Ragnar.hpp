@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class Ragnar : public EnemyCharacter {
-    private:
-        string enemyRank;
     public:
-        Ragnar(const string& name);
+        Ragnar(const string& name, const string& enemyRank);
         void overheat(UserCharacter& userChar);
         void pyroclasm(UserCharacter& userChar);
         void flamethrower(UserCharacter& userChar);

@@ -1,7 +1,7 @@
 #include "../header/userCharacter.hpp"
 
-UserCharacter::UserCharacter(const string& name, double health, double strength, double wisdom, double defense, double speed, int gold, int xp)
-    : Character(name, health, strength, wisdom, defense, speed), currentGold(gold), currentXp(xp), currentLevel(1), maxHealth(100) {
+UserCharacter::UserCharacter(const string& name, const string& className, double health, double strength, double wisdom, double defense, double speed, int gold, int xp)
+    : Character(name, health, strength, wisdom, defense, speed), className(className), currentGold(gold), currentXp(xp), currentLevel(1), maxHealth(100) {
     for(int i = 0; i < 8; i++) {
         userItems[i] = "";
     }

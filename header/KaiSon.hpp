@@ -4,10 +4,8 @@
 #include "enemyCharacter.hpp"
 
 class KaiSon: public EnemyCharacter{
-    private:
-        string enemyRank;
     public:
-        KaiSon(const string& name);
+        KaiSon(const string& name, const string& enemyRank);
         void voidSeaker(UserCharacter& userChar);
         void voidRain(UserCharacter& userChar);
         void voidShift(UserCharacter& userChar);

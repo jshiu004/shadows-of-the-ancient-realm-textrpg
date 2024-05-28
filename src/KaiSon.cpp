@@ -1,8 +1,8 @@
 #include "../header/KaiSon.hpp"
 //name,health,strength,wisdom, defnese, speed, dropped gold,dropped xp
 
-KaiSon::KaiSon(const string& name)
-    : EnemyCharacter("Kaison", 1500, 5, 20, 10, 25, 50 , 75 ), enemyRank("Diallos' Knight Of 1"){}
+KaiSon::KaiSon(const string& name, const string& enemyRank)
+    : EnemyCharacter("Kaison", "Diallos' Knight Of 1", 1500, 5, 20, 10, 25, 50 , 75 ) {}
 
 void KaiSon::voidSeaker(UserCharacter& userChar){
     double damage = 5 + (this->getWisdom()*1.5 - userChar.getDefense()*userChar.getLevel());

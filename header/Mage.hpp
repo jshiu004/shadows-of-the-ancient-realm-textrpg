@@ -7,7 +7,7 @@ class Mage: public UserCharacter{
     private:
         string className;
     public:
-        Mage(const string& name);
+        Mage(const string& userName, const string& className);
         void fireBall(EnemyCharacter& enemyChar);
         void frostBolt(EnemyCharacter& enemyChar);
         void arcaneBlast(EnemyCharacter& enemyChar);

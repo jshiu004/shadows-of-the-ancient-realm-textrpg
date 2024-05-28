@@ -1,8 +1,8 @@
 #include "../header/Diallos.hpp"
 //name,health,strength,wisdom, defnese, speed, dropped gold,dropped xp
 
-Diallos::Diallos(const string& name)
-    : EnemyCharacter("Diallos", 4200, 25, 20, 15, 10, 100 , 100 ), enemyRank("Ruined King"){}
+Diallos::Diallos(const string& name, const string& enemyRank)
+    : EnemyCharacter("Diallos", "Ruined King", 4200, 25, 20, 15, 10, 100 , 100 ) {}
 
 void Diallos::Hellfire(UserCharacter& userChar){
     double damage = 5 + (this->getStrength()*1.5 - userChar.getDefense()*userChar.getLevel());

@@ -7,9 +7,10 @@ class UserCharacter : public Character {
         string userItems[8];
         int currentLevel, currentXp, currentGold;
         double maxHealth;
+        string className;
 
     public:
-        UserCharacter(const string& name, double health, double strength, double widsom, double defense, double speed, int gold, int xp);
+        UserCharacter(const string& name, const string& className, double health, double strength, double widsom, double defense, double speed, int gold, int xp);
         void appendXP(const int& xp);
         void levelUp();
         void appendGold(const int& gold);
