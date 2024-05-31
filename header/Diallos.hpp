@@ -5,7 +5,7 @@
 
 class Diallos: public EnemyCharacter{
     public:
-        Diallos(const string& name);
+        Diallos();
         void Hellfire(UserCharacter& userChar);
         void nullSphere(UserCharacter& userChar);
         void blackDeath(UserCharacter& userChar);

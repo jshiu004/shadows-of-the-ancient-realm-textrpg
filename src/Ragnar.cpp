@@ -1,6 +1,6 @@
 #include "../header/Ragnar.hpp"
 
-Ragnar::Ragnar(const string& name)
+Ragnar::Ragnar()
     : EnemyCharacter("Ragnar", "Unruly Brother", 1500, 10, 20, 15, 15, 30 , 30) {}
 
 void Ragnar::overheat(UserCharacter& userChar) { 

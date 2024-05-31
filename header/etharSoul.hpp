@@ -5,7 +5,7 @@
 
 class etharSoul: public EnemyCharacter{
     public:
-        etharSoul(const string& name);
+        etharSoul();
         void Agony(UserCharacter& userChar);
         
 };

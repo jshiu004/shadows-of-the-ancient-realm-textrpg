@@ -1,6 +1,6 @@
 #include "../header/VoidWalker.hpp"
 
-VoidWalker::VoidWalker(const string& name)
+VoidWalker::VoidWalker()
     : EnemyCharacter("Void Walker", "Weakling", 25, 2, 7, 5, 4, 10 , 10) {}
 
 void VoidWalker::corruption(UserCharacter& userChar) { 
