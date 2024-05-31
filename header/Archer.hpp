@@ -5,7 +5,7 @@
 
 class Archer: public UserCharacter{
     public:
-        Archer(const string& userName, const string& className);
+        Archer(const string& userName);
         void explosvieBolt(EnemyCharacter& enemyChar);
         void piercingArrow(EnemyCharacter& enemyChar);
         void Volley(EnemyCharacter& enemyChar);

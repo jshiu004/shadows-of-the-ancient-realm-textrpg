@@ -5,7 +5,7 @@
 
 class fallenEthar: public EnemyCharacter{
     public:
-        fallenEthar(const string& name, const string& enemyRank);
+        fallenEthar(const string& name);
         void lightStrike(UserCharacter& userChar);
         void darkStrike(UserCharacter& userChar);
         

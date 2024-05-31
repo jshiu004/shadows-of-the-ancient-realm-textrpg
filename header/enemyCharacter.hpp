@@ -12,6 +12,7 @@ class EnemyCharacter: public Character {
         int getDroppedGold();
         void appendDroppedXp(const int& xp);
         void appendDroppedGold(const int& gold);
+        string getEnemyRank();
 };
 
 #endif

@@ -8,7 +8,7 @@ class Rogue : public UserCharacter {
     private: 
         string className;
     public:
-        Rogue(const string& userName, const string& className);
+        Rogue(const string& userName);
         void sneakyDagger(EnemyCharacter& enemyChar);
         void shadowStep(EnemyCharacter& enemyChar);
         void sinisterSlash(EnemyCharacter& enemyChar);

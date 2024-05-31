@@ -6,7 +6,7 @@
 
 class Knight : public UserCharacter {
     public:
-        Knight(const string& userName, const string& className);
+        Knight(const string& userName);
         void slash(EnemyCharacter& enemyChar);
         void shieldSlam(EnemyCharacter& enemyChar);
         void whirlwind(EnemyCharacter& enemyChar);

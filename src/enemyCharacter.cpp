@@ -17,3 +17,6 @@ void EnemyCharacter::appendDroppedXp(const int& xp) {
 void EnemyCharacter::appendDroppedGold(const int& gold) {
     currentGold += gold;
 }
+string EnemyCharacter::getEnemyRank() {
+    return enemyRank;
+}

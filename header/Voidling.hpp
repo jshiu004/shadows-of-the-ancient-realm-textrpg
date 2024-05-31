@@ -5,7 +5,7 @@
 
 class Voidling : public EnemyCharacter {
     public:
-        Voidling(const string& name, const string& enemyRank);
+        Voidling(const string& name);
         void voidBite(UserCharacter& userChar);
         
         

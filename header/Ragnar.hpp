@@ -5,7 +5,7 @@
 
 class Ragnar : public EnemyCharacter {
     public:
-        Ragnar(const string& name, const string& enemyRank);
+        Ragnar(const string& name);
         void overheat(UserCharacter& userChar);
         void pyroclasm(UserCharacter& userChar);
         void flamethrower(UserCharacter& userChar);

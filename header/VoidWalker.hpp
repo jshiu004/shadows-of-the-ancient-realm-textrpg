@@ -5,7 +5,7 @@
 
 class VoidWalker : public EnemyCharacter {
     public:
-        VoidWalker(const string& name, const string& enemyRank);
+        VoidWalker(const string& name);
         void corruption(UserCharacter& userChar);
         void energyDrain(UserCharacter& userChar);
         

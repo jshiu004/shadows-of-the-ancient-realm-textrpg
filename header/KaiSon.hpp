@@ -5,7 +5,7 @@
 
 class KaiSon: public EnemyCharacter{
     public:
-        KaiSon(const string& name, const string& enemyRank);
+        KaiSon(const string& name);
         void voidSeaker(UserCharacter& userChar);
         void voidRain(UserCharacter& userChar);
         void voidShift(UserCharacter& userChar);

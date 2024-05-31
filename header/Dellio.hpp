@@ -5,7 +5,7 @@
 
 class Dellio : public EnemyCharacter {
     public:
-        Dellio(const string& name, const string& enemyRank);
+        Dellio(const string& name);
         void netherBlade(UserCharacter& userChar);
         void inferno(UserCharacter& userChar);
         void rainOfFire(UserCharacter& userChar);
