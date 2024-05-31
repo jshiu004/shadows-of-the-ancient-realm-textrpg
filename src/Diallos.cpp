@@ -1,7 +1,7 @@
 #include "../header/Diallos.hpp"
 //name,health,strength,wisdom, defnese, speed, dropped gold,dropped xp
 
-Diallos::Diallos(const string& name)
+Diallos::Diallos()
     : EnemyCharacter("Diallos", "Ruined King", 4200, 25, 20, 15, 10, 100 , 100 ) {}
 
 void Diallos::Hellfire(UserCharacter& userChar){

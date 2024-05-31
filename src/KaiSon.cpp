@@ -1,7 +1,7 @@
 #include "../header/KaiSon.hpp"
 //name,health,strength,wisdom, defnese, speed, dropped gold,dropped xp
 
-KaiSon::KaiSon(const string& name)
+KaiSon::KaiSon()
     : EnemyCharacter("Kaison", "Diallos' Knight Of 1", 1500, 5, 20, 10, 25, 50 , 75 ) {}
 
 void KaiSon::voidSeaker(UserCharacter& userChar){
