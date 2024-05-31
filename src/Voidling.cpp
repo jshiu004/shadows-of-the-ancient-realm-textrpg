@@ -1,6 +1,6 @@
 #include "../header/Voidling.hpp"
 
-Voidling::Voidling(const string& name, const string& enemyRank)
+Voidling::Voidling(const string& name)
     : EnemyCharacter("Ragnar", "Weakling", 20, 2, 1, 1, 1, 5 , 5 ) {}
 
 void Voidling::voidBite(UserCharacter& userChar) { 

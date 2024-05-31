@@ -1,6 +1,6 @@
 #include "../header/Archer.hpp"
 
-Archer::Archer(const string& userName, const string& className)
+Archer::Archer(const string& userName)
     : UserCharacter(userName, "Archer", 100, 3, 2, 1, 5, 0 , 0) {}
 
 void Archer::explosvieBolt(EnemyCharacter& enemyChar){

@@ -1,7 +1,7 @@
 #include "../header/Knight.hpp"
 
 //(name, health, strength, wisdom, defense, speed, gold, xp )
-Knight::Knight(const string& userName, const string& className) 
+Knight::Knight(const string& userName) 
     : UserCharacter(userName, "Knight", 100, 6, 1, 6, 1, 0, 0) {}
 
 

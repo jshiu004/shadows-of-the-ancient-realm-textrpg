@@ -1,6 +1,6 @@
 #include "../header/Mage.hpp"
 
-Mage::Mage(const string& userName, const string& className)
+Mage::Mage(const string& userName)
     : UserCharacter(userName, "Mage", 100, 1, 10, 1, 1, 0 , 0) {}
 
 void Mage::fireBall(EnemyCharacter& enemyChar){

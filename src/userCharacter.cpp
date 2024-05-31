@@ -54,3 +54,7 @@ void UserCharacter::appendMaxHealth(const double& health){
 double UserCharacter::getMaxHealth() {
     return maxHealth;
 }
+
+string UserCharacter::getClassName() {
+    return className;
+}

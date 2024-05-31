@@ -1,7 +1,7 @@
 #include "../header/Rogue.hpp"
 
 //(name, health, strength, wisdom, defense, speed, gold, xp )
-Rogue::Rogue(const string& userName, const string& className) : 
+Rogue::Rogue(const string& userName) : 
     UserCharacter(userName, "Rogue", 100, 6, 1, 1, 6, 0, 0) {}
 
 void Rogue::sneakyDagger(EnemyCharacter& enemyChar){

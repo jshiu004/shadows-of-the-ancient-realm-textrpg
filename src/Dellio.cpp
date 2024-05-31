@@ -1,6 +1,6 @@
 #include "../header/Dellio.hpp"
 
-Dellio::Dellio(const string& name, const string& enemyRank)
+Dellio::Dellio(const string& name)
     : EnemyCharacter("Dellio", "Unruly Brother", 2100, 15, 5, 20, 10, 50 , 50 ) {}
 
 void Dellio::netherBlade(UserCharacter& userChar) { 

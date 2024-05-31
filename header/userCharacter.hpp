@@ -21,6 +21,7 @@ class UserCharacter : public Character {
         void removeItem(const string& itemName);
         double getMaxHealth();
         void appendMaxHealth(const double& health);
+        string getClassName();
 };
 
 
