@@ -20,7 +20,8 @@ class StoryDriver {
         void printUserResponse();
         int getResponse();
         void outputNextStorySection();
-        void endStory();
+        void userDeathStory();
+        void userVictoryStory();
         void CaveBattle();
         void caveItemSelection();
         void printBackstory();
