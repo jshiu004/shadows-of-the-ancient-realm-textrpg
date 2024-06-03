@@ -170,8 +170,138 @@ void BattleDriver<T1>::startBattle() {
         }//enemies turn right now only voidling
         else{
             
-            cout<<"Its the enemy's turn"<<endl;
-            enemyCharPointer->voidBite(*userCharPointer);
+            //random between 1 and 4
+            enemyMoveSelection= rand()%(4-1) + 1;    
+
+            if(enemyCharPointer->getName() == "Voidling"){
+                damage = 1 + (enemyCharPointer->getStrength()*1.5);
+                if(damage > 0){
+                    userCharPointer->appendCurrentHealth((damage * -1));
+                }
+            }else if(enemyCharPointer->getName() == "Ethar Soul"){
+                damage = 3;
+                if(damage > 0){
+                    userCharPointer->appendCurrentHealth((damage * -1));
+                }
+            }else if(enemyCharPointer->getName() == "Void Walker"){
+                if(enemyMoveSelection%2==0){
+                    damage = 1 + (enemyCharPointer->getStrength() * 1.5) - (userCharPointer->getDefense() * 0.5) ;
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth(damage * -1);
+                    }
+                }else{
+                    damage = 1 + (enemyCharPointer->getWisdom() * 1.5) - (userCharPointer->getDefense()*0.5);
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth(damage * -1);
+                    }
+                }
+            }else if(enemyCharPointer->getName() == "Fallen Ethar"){
+                if(enemyMoveSelection%2==0){
+                    damage = userCharPointer->getStrength()-5;
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else{
+                    damage =  userCharPointer->getWisdom()-5;
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }
+            }else if(enemyCharPointer->getName() == "Kaison"){
+                if(enemyMoveSelection==1){
+                    damage = 5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else if(enemyMoveSelection==2){
+                    damage =  5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else if(enemyMoveSelection==3){
+                    damage = enemyCharPointer->getSpeed() - userCharPointer->getSpeed();
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else{
+                    damage = 3 + userCharPointer->getHealth()/8;
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }
+            }else if(enemyCharPointer->getName() == "Ragnar"){
+                if(enemyMoveSelection==1){
+                    damage = 2.5 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth(damage * -1);
+                    }
+                }else if(enemyMoveSelection==2){
+                    damage = 3.0 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth(damage * -1);
+                    }
+                }else if(enemyMoveSelection==3){
+                    damage = (1.0 + (enemyCharPointer->getStrength() * 0.5) - userCharPointer->getDefense())*3;
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth(damage * -1);
+                    }
+                }else{
+                    damage = 5.0 + (enemyCharPointer->getStrength() * 3.0) - userCharPointer->getDefense()-userCharPointer->getLevel();
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth(damage * -1);
+                        enemyCharPointer->appendCurrentHealth(damage * -1/4);
+                    }
+                }
+            }else if(enemyCharPointer->getName() == "Dellio"){
+                if(enemyMoveSelection==1){
+                    damage = 2.5 + (userCharPointer->getStrength()*1.5);
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else if(enemyMoveSelection==2){
+                    damage = 3+ (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense() - userCharPointer->getLevel());
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else if(enemyMoveSelection==3){
+                    damage = (1.0 + (userCharPointer->getStrength() * 0.5)) * 3 ; 
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth(damage * -1);
+                    }
+                }else{
+                    damage = 5.0 + ((enemyCharPointer->getStrength()-userCharPointer->getStrength()) * 3.0);
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                        enemyCharPointer->appendCurrentHealth((damage * -1/4));
+                    }
+                }
+            }else //(enemyCharPointer->getName() == "Diallos")
+            {
+                if(enemyMoveSelection==1){
+                    damage = 5 + (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else if(enemyMoveSelection==2){
+                    damage =  10 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else if(enemyMoveSelection==3){
+                    damage = 15;
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }else{
+                    damage = 30 - userCharPointer->getSpeed()*userCharPointer->getLevel();
+                    if(damage > 0){
+                        userCharPointer->appendCurrentHealth((damage * -1));
+                    }
+                }
+            }
+
+
+
             turnCounter++;
 
         }
