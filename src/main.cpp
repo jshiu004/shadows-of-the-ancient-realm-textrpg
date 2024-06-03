@@ -11,6 +11,7 @@ using namespace std;
 #include "../src/Archer.cpp"
 #include "../src/Rogue.cpp"
 #include "../src/Voidling.cpp"
+#include "../src/KaiSon.cpp"
 #include "../src/battleDriver.cpp"
 
 
@@ -60,11 +61,14 @@ int main(){
     }
 
 
-    Voidling* tempEnemy=new Voidling();
+    Voidling* tempEnemyVoidLing=new Voidling();
+    KaiSon* tempEnemyKaiSon=new KaiSon();
 
                 //enemy                                     //enemy //user    //enemy
-    BattleDriver<Voidling>* tempBattle = new BattleDriver<Voidling>(userChar,tempEnemy);
-    tempBattle->startBattle();
+    BattleDriver<Voidling>* tempBattle1 = new BattleDriver<Voidling>(userChar,tempEnemyVoidLing);
+    tempBattle1->startBattle();
+    BattleDriver<KaiSon>* tempBattle2 = new BattleDriver<KaiSon>(userChar,tempEnemyKaiSon);
+    tempBattle2->startBattle();
     
 
 
