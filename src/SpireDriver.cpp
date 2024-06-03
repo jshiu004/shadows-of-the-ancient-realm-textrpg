@@ -1,8 +1,17 @@
 #include "../header/SpireDriver.hpp"
+#include "../header/battleDriver.hpp"
+#include "../header/Dellio.hpp"
+#include "../header/Diallos.hpp"
+#include "../header/etharSoul.hpp"
+#include "../header/fallenEthar.hpp"
+#include "../header/KaiSon.hpp"
+#include "../header/Ragnar.hpp"
+#include "../header/Voidling.hpp"
+#include "../header/VoidWalker.hpp"
 #include <string>
 #include <vector>
 
-SpireDriver::SpireDriver(T1* character): currentSpireLevel(1), hero(character);
+SpireDriver::SpireDriver(UserCharacter* character): currentSpireLevel(1), hero(character);
 
 void SpireDriver::Spire_Runner() {
     while(currentSpireLevel < 26) {
@@ -18,8 +27,9 @@ void SpireDriver::Spire_Runner() {
             vector<int> roomOptionsList = printNextSpireLevelOption();
             int userSelection;
             cin >> userSelection;
-            while((userSelection != 1 && userSelection != 2 && userSelection != 3)) {
+            while((userSelection != 1 && userSelection != 2 && userSelection != 3) || cin.fail()) {
                 cout << "Invalid selection, please choose 1, 2, or 3" << endl;
+                cin.clear();
                 cin >> userSelection;
             }
             if(roomOptionsList[userSelection - 1] == 1) {
@@ -123,8 +133,9 @@ void SpireDriver::lootRoom() {
     cout << "Would you like to open the chest? Yes or No" << endl;
     string userChoice;
     cin >> userChoice;
-    while(userChoice != "Yes" && userChoice != "No") {
+    while((userChoice != "Yes" && userChoice != "No") || cin.fail()) {
         cout << "Invalid choice, please choose Yes or No";
+        cin.clear();
         cin >> userChoice;
     }
     if(userChoice == "No") {
@@ -167,6 +178,38 @@ void SpireDriver::vendorRoom() {
 }
 
 void SpireDriver::basicCombatEncounter() {
+    srand();
+    int enemySelection = (rand()*6) + 1;
+    if(enemySelection == 1) {
+        etharSoul* opponent = new etharSoul();
+        BattleDriver<etharSoul*> battle = new BattleDriver<etharSoul>(hero, opponent);
+        battle->startBattle();
+    }
+    else if(enemySelection == 2) {
+        fallenEthar* opponent = new fallenEthar();
+        BattleDriver<fallenEthar*> battle = new BattleDriver<fallenEthar>(hero, opponent);
+        battle->startBattle();
+    }
+    else if(enemySelection == 3) {
+        KaiSon* opponent = new KaiSon();
+        BattleDriver<KaiSon*> battle = new BattleDriver<KaiSon>(hero, opponent);
+        battle->startBattle();
+    }
+    else if(enemySelection == 4) {
+        Ragnar* opponent = new Ragnar();
+        BattleDriver<Ragnar*> battle = new BattleDriver<Ragnar>(hero, opponent);
+        battle->startBattle();
+    }
+    else if(enemySelection == 5) {
+        Voidling* opponent = new Voidling();
+        BattleDriver<Voidling*> battle = new BattleDriver<Voidling>(hero, opponent);
+        battle->startBattle();
+    }
+    else if(enemySelection == 6) {
+        VoidWalker* opponent = new VoidWalker();
+        BattleDriver<VoidWalker*> battle = new BattleDriver<VoidWalker>(hero, opponent);
+        battle->startBattle();
+    }
 }
 
 void SpireDriver::miniBossRoom() {

@@ -5,11 +5,10 @@
 #include "../header/userCharacter.hpp"
 using namespace std;
 
-template <typename T1>
 class SpireDriver {
     private:
         int currentSpireLevel;
-        T1* hero;
+        UserCharacter* hero;
     public:
         SpireDriver(T1* character);
         void Spire_Runner();
