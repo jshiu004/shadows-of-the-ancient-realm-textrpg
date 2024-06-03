@@ -20,13 +20,13 @@
 #include <string>
 using namespace std;
 
-template <typename T1, typename T2>
+template <typename T1>
 class BattleDriver {
     private:
-        T1* userCharPointer;
-        T2* enemyCharPointer;
+        UserCharacter* userCharPointer;
+        T1* enemyCharPointer;
     public:
-        BattleDriver(T1* UserChar, T2* EnemyChar) : userCharPointer(UserChar), enemyCharPointer(EnemyChar) {}
+        BattleDriver(UserCharacter* UserChar , T1* EnemyChar) : userCharPointer(UserChar), enemyCharPointer(EnemyChar) {}
         void startBattle();
 };
 

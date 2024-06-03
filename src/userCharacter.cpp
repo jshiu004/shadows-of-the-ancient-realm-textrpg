@@ -13,6 +13,37 @@ void UserCharacter::appendXP(const int& xp){
 
 void UserCharacter::levelUp(){
     currentLevel++;
+    static int levelUpSelection;
+    cout<<"-------------------------------------------------"<<endl;
+    cout<<"You leveled up to LV:"<<getLevel()<<endl;
+    cout<<"Select a stat to improve!"<<endl;
+    cout<<"1.Health/MaxHealth"<<endl;
+    cout<<"2.Strenght"<<endl;
+    cout<<"3.Wisdom"<<endl;
+    cout<<"4.Defnese"<<endl;
+    cout<<"5.Speed"<<endl;
+    cout<<"-------------------------------------------------"<<endl;
+
+    cin>>levelUpSelection;
+    while (cin.fail() || levelUpSelection < 1 || levelUpSelection > 5) {
+        cout << "Invalid input. Please enter 1, 2, 3, 4, or 5." << endl;
+        cin.clear(); 
+        cin>>levelUpSelection;
+    }
+
+    if(levelUpSelection==1){
+        appendMaxHealth(2);
+        appendCurrentHealth(2);
+    }else if(levelUpSelection==2){
+        appendSpeed(2);
+    }else if(levelUpSelection==3){
+        appendWisdom(2);
+    }else if(levelUpSelection==4){
+        appendDefense(2);
+    }else{
+        appendSpeed(2);
+    }
+
 }
 
 void UserCharacter::appendGold(const int& gold){

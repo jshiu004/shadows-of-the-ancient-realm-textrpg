@@ -1,6 +1,9 @@
 #ifndef USERCHARACTER_HPP
 #define USERCHARACTER_HPP
 #include "character.hpp"
+#include <string>
+using namespace std;
+#include <iostream>
 
 class UserCharacter : public Character {
     private:
