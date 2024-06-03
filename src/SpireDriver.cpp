@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 
-SpireDriver::SpireDriver(UserCharacter* character): currentSpireLevel(1), hero(character);
+SpireDriver::SpireDriver(T1* character): currentSpireLevel(1), hero(character);
 
 void SpireDriver::Spire_Runner() {
     while(currentSpireLevel < 26) {
