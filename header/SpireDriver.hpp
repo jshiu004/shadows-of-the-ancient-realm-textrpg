@@ -2,6 +2,7 @@
 #define SPIREDRIVER_HPP
 
 #include <string>
+#include <vector>
 #include "../header/userCharacter.hpp"
 using namespace std;
 
@@ -10,7 +11,7 @@ class SpireDriver {
         int currentSpireLevel;
         UserCharacter* hero;
     public:
-        SpireDriver(T1* character);
+        SpireDriver(UserCharacter* character);
         void Spire_Runner();
         void startSpireStages();
         vector<int> printNextSpireLevelOption();

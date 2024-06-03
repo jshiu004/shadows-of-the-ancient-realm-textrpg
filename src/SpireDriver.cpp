@@ -12,8 +12,9 @@
 #include <vector>
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
 
-SpireDriver::SpireDriver(UserCharacter* character): currentSpireLevel(1), hero(character);
+SpireDriver::SpireDriver(UserCharacter* character): currentSpireLevel(1), hero(character) {}
 
 void SpireDriver::Spire_Runner() {
     while(currentSpireLevel < 26) {
@@ -55,22 +56,23 @@ void SpireDriver::Spire_Runner() {
 }
 
 void SpireDriver::startSpireStages() {
-
+    cout << "will code stages" << endl;
 }
 
 vector<int> SpireDriver::printNextSpireLevelOption() {
     srand(time(0));
     vector<int>listOfRoomOptions;
     string allRoomOptions;
+    string roomOption;
     for(int i = 0; i < 3; i++) {
         if(i == 0) {
-            allRoomOptions += "Go Left: "
+            allRoomOptions += "Go Left: ";
         }
         else if(i == 1) {
-            allRoomOptions += "Go Middle:  "
+            allRoomOptions += "Go Middle:  ";
         }
         else if(i == 2) {
-            allRoomOptions += "Go Right: "
+            allRoomOptions += "Go Right: ";
         }
 
         int randomEventChooser = (rand()*5) + 1;
@@ -102,6 +104,7 @@ vector<int> SpireDriver::printNextSpireLevelOption() {
 }
 
 void SpireDriver::startBattle() {
+    cout << "will code start battle" << endl;
 }
 
 void SpireDriver::printUserStats() {
@@ -125,9 +128,11 @@ void SpireDriver::printUserInventory() {
 }
 
 void SpireDriver::printCurrentRoom() {
+    cout << "will code current room" << endl;
 }
 
 void SpireDriver::restingRoom() {
+    cout << "will code resting room" << endl;
 }
 
 void SpireDriver::lootRoom() {
@@ -174,9 +179,11 @@ void SpireDriver::lootRoom() {
 }
 
 void SpireDriver::loreRoom() {
+    cout << "will code lore room" << endl;
 }
 
 void SpireDriver::vendorRoom() {
+    cout << "will code vendor stages" << endl;
 }
 
 void SpireDriver::basicCombatEncounter() {
@@ -218,4 +225,5 @@ void SpireDriver::miniBossRoom() {
 }
 
 void SpireDriver::finalBossRoom() {
+    cout << "will code final boss" << endl;
 }
