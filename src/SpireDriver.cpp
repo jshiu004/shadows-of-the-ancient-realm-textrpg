@@ -119,6 +119,45 @@ void SpireDriver::restingRoom() {
 }
 
 void SpireDriver::lootRoom() {
+    cout << "You have entered the Loot Room and there is a loot chest in front of you" << endl;
+    cout << "Would you like to open the chest? Yes or No" << endl;
+    string userChoice;
+    cin >> userChoice;
+    while(userChoice != "Yes" && userChoice != "No") {
+        cout << "Invalid choice, please choose Yes or No";
+        cin >> userChoice;
+    }
+    if(userChoice == "No") {
+        cout << "You have chosen not to open the chest you can now continue" << endl;
+    } 
+    else if(userChoice == "Yes") {
+        srand();
+        int chestOutcome = (rand() * 4) + 1;
+        if(chestOutcome == 1) {
+            if(hero->getHealth() < 90.0) {
+                hero->appendCurrentHealth(10.0);
+                cout << "you have received a healing potion that has increased your current health by 10 points" << endl;
+            }
+            else {
+                hero->appendStrength(5.0);
+                hero->appendWisdom(5.0);
+                hero->appendSpeed(5.0);
+                hero->appendDefense(5.0);
+                cout << "you have received a magic potion that has increased all your stats by 5 points" << endl;
+            }
+        }
+        else if(chestOutcome == 2) {
+            hero->appendStrength(5.0);
+            hero->appendWisdom(5.0);
+            hero->appendSpeed(5.0);
+            hero->appendDefense(5.0);
+            cout << "you have received a magic potion that has increased all your stats by 5 points" << endl;
+        }
+        else if(chestOutcome == 3 || chestOutcome == 4) {
+            cout << "OH NO, the chest was a trap. An enemy mimic is hiding in there and you will now have to fight it" << endl;
+            basicCombatEncounter();
+        }
+    }
 }
 
 void SpireDriver::loreRoom() {
