@@ -10,6 +10,8 @@
 #include "../header/VoidWalker.hpp"
 #include <string>
 #include <vector>
+#include <cstdlib>
+#include <ctime>
 
 SpireDriver::SpireDriver(UserCharacter* character): currentSpireLevel(1), hero(character);
 
@@ -57,7 +59,7 @@ void SpireDriver::startSpireStages() {
 }
 
 vector<int> SpireDriver::printNextSpireLevelOption() {
-    srand();
+    srand(time(0));
     vector<int>listOfRoomOptions;
     string allRoomOptions;
     for(int i = 0; i < 3; i++) {
@@ -142,7 +144,7 @@ void SpireDriver::lootRoom() {
         cout << "You have chosen not to open the chest you can now continue" << endl;
     } 
     else if(userChoice == "Yes") {
-        srand();
+        srand(time(0));
         int chestOutcome = (rand() * 4) + 1;
         if(chestOutcome == 1) {
             if(hero->getHealth() < 90.0) {
@@ -178,8 +180,8 @@ void SpireDriver::vendorRoom() {
 }
 
 void SpireDriver::basicCombatEncounter() {
-    srand();
-    int enemySelection = (rand()*6) + 1;
+    srand(time(0));
+    int enemySelection = (rand()*5) + 1;
     if(enemySelection == 1) {
         etharSoul* opponent = new etharSoul();
         BattleDriver<etharSoul*> battle = new BattleDriver<etharSoul>(hero, opponent);
@@ -196,16 +198,11 @@ void SpireDriver::basicCombatEncounter() {
         battle->startBattle();
     }
     else if(enemySelection == 4) {
-        Ragnar* opponent = new Ragnar();
-        BattleDriver<Ragnar*> battle = new BattleDriver<Ragnar>(hero, opponent);
-        battle->startBattle();
-    }
-    else if(enemySelection == 5) {
         Voidling* opponent = new Voidling();
         BattleDriver<Voidling*> battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
     }
-    else if(enemySelection == 6) {
+    else if(enemySelection == 5) {
         VoidWalker* opponent = new VoidWalker();
         BattleDriver<VoidWalker*> battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
@@ -213,6 +210,11 @@ void SpireDriver::basicCombatEncounter() {
 }
 
 void SpireDriver::miniBossRoom() {
+    if(currentSpireLevel == 20) {
+        Ragnar* opponent = new Ragnar();
+        BattleDriver<Ragnar*> battle = new BattleDriver<Ragnar>(hero, opponent);
+        battle->startBattle();
+    }
 }
 
 void SpireDriver::finalBossRoom() {
