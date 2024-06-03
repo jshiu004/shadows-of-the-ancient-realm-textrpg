@@ -43,7 +43,6 @@ void SpireDriver::Spire_Runner() {
 }
 
 void SpireDriver::startSpireStages() {
-    cout << "Going to Code this";
 
 }
 
@@ -64,15 +63,15 @@ vector<int> SpireDriver::printNextSpireLevelOption() {
 
         int randomEventChooser = (rand()*5) + 1;
         if(randomEventChooser == 1) {
-            roomOption = "Shop Vendor ";
+            roomOption = "Meet a shop vendor ";
             listOfRoomOptions.push_back(1);
         }
         else if(randomEventChooser == 2) {
-            roomOption = "Loot Room ";
+            roomOption = "Enter a loot room ";
             listOfRoomOptions.push_back(2);
         }
         else if(randomEventChooser == 3) {
-            roomOption = "Lore Encounters ";
+            roomOption = "Meet an allie and learn more about the lore of the world";
             listOfRoomOptions.push_back(3);
         }
         else if(randomEventChooser == 4) {
@@ -91,7 +90,6 @@ vector<int> SpireDriver::printNextSpireLevelOption() {
 }
 
 void SpireDriver::startBattle() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::printUserStats() {
@@ -115,33 +113,25 @@ void SpireDriver::printUserInventory() {
 }
 
 void SpireDriver::printCurrentRoom() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::restingRoom() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::lootRoom() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::loreRoom() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::vendorRoom() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::basicCombatEncounter() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::miniBossRoom() {
-    cout << "Going to Code this";
 }
 
 void SpireDriver::finalBossRoom() {
-    cout << "Going to Code this";
 }
