@@ -18,6 +18,8 @@ SpireDriver::SpireDriver(UserCharacter* character): currentSpireLevel(1), hero(c
 
 void SpireDriver::Spire_Runner() {
     while(currentSpireLevel < 26) {
+        cout << "----------------------------------------------------------------------------------------------------------------------------------------" << endl;
+        cout << "Level " << currentSpireLevel << endl;
         if(currentSpireLevel == 25) {
             finalBossRoom();
         }
@@ -197,25 +199,27 @@ void SpireDriver::lootRoom() {
     else if(userChoice == "Yes") {
         srand(time(0));
         int chestOutcome = (rand() * 4) + 1;
-        if(chestOutcome == 1) {
-            if(hero->getHealth() < 90.0) {
-                hero->appendCurrentHealth(10.0);
-                cout << "you have received a healing potion that has increased your current health by 10 points" << endl;
+        if(chestOutcome == 1 || chestOutcome == 2) {
+            if(hero->getMaxHealth() - hero->getHealth() < hero->getMaxHealth() * .8) {
+                int healAmount = hero->getMaxHealth()/4;
+                if(hero->getHealth() + healAmount >= hero->getMaxHealth()) {
+                    healAmount = hero->getMaxHealth() - hero->getHealth();
+                    hero->appendCurrentHealth(healAmount);
+                    cout << "You received a healing potion that restored your health!" << endl;
+                }
+                else{
+                    hero->appendCurrentHealth(healAmount);
+                    cout << "You received a healing potion that increased your current health by " << healAmount << "!" << endl;
+                }
+                
             }
             else {
-                hero->appendStrength(5.0);
-                hero->appendWisdom(5.0);
-                hero->appendSpeed(5.0);
-                hero->appendDefense(5.0);
-                cout << "you have received a magic potion that has increased all your stats by 5 points" << endl;
+                hero->appendStrength(1);
+                hero->appendWisdom(1.0);
+                hero->appendSpeed(1.0);
+                hero->appendDefense(1.0);
+                cout << "You have received a magic potion that has increased all your stats by 5 points" << endl;
             }
-        }
-        else if(chestOutcome == 2) {
-            hero->appendStrength(5.0);
-            hero->appendWisdom(5.0);
-            hero->appendSpeed(5.0);
-            hero->appendDefense(5.0);
-            cout << "you have received a magic potion that has increased all your stats by 5 points" << endl;
         }
         else if(chestOutcome == 3 || chestOutcome == 4) {
             cout << "OH NO, the chest was a trap. An enemy mimic is hiding in there and you will now have to fight it" << endl;
@@ -225,11 +229,79 @@ void SpireDriver::lootRoom() {
 }
 
 void SpireDriver::loreRoom() {
-    cout << "will code lore room" << endl;
+    static int visits = 1;
+    int leave;
+    if(visits == 1) {
+        cout << "Greetings. My name is Mortis. Would you like to know a little secret? No? Too bad. I'm gunna say it anyway. When I was younger, I loved this realm. It was beautiful. But ever since the Ruthless Ruined King took over, life here has sucked." << endl;
+        cout << "I'm really hoping that one day, there is a hero out there. Someone who will stand up to this tyranny and unjustness and fights for the better of the Ether realm. But until that day comes, we are stuck here. Living a horrible life." << endl;
+        cout << "Anyways... I hope your day is going better! Haha.. ha.. " << endl;
+    }
+    else if(visits == 2) {
+        cout << "Salutations. I am Engario III. In this realm, there is darkness. " << endl;
+    }
+    else if(visits == 3) {
+        cout << "Yoooo what's up? My name's Jorgen. "  << endl;
+
+    }   
+    else if(visits == 4) {
+        cout << "Hmmm... you are an interesting fella." << endl;
+    }
+    else if(visits == 5) {
+        cout << "WOAHHH." << endl;
+        
+    }
+    else {
+        cout << "The room seems to be empty...\nExiting room..." << endl;
+    }
+    visits++;
+
 }
 
 void SpireDriver::vendorRoom() {
-    cout << "will code vendor stages" << endl;
+
+    cout << "Welcome to my shop! My name is Pippendopolous. Here is my selection of spectacular items: " << endl;
+    string items[] = {"Health pot", "Health buff", "Speed boost", "Wisdom enchancement", "Strength buff"};
+    for(int i = 0; i < 5; i++) {
+        cout << i + 1 << ". " << items[i] << " - 10 gold" << endl;
+    }
+    cout << "Which item would you like to purchase? (6 to leave)";
+    int choice;
+    cin >> choice;
+    while((choice != 1 && choice != 2 && choice != 3 && choice != 4 && choice != 5 && choice != 6) || cin.fail()) {
+        cout << "Invalid selection, please choose 1-6" << endl;
+        cin.clear();
+        cin >> choice;
+    }
+    cout << endl;
+    if(choice == 1) {
+        cout << "Great choice! Enjoy!" << endl;
+        hero->addItem("Health pot");
+        hero->appendGold(-10);
+    }
+    else if (choice == 2) {
+        cout << "Magificent selection my friend. Come back soon!" << endl;
+        hero->addItem("Health buff");
+        hero->appendGold(-10);
+    }
+    else if (choice == 3) {
+        cout << "Thank you, come again!" << endl;
+        hero->addItem("Speed boost");
+        hero->appendGold(-10);
+    }
+    else if (choice == 4) {
+        cout << "Ooooo, you want to be smarter huh?" << endl;
+        hero->addItem("Wisdom enhancement");
+        hero->appendGold(-10);
+    }
+    else if (choice == 5) {
+        cout << "You are a strong one eh? Haha!" << endl;
+        hero->addItem("Strength buff");
+        hero->appendGold(-10);
+    }
+    else {
+        cout <<"You don't want anything? That's a shame. Hopefully you will come back and give me some business! Hahaha" << endl;
+    }
+
 }
 
 void SpireDriver::basicCombatEncounter() {
@@ -239,37 +311,61 @@ void SpireDriver::basicCombatEncounter() {
         etharSoul* opponent = new etharSoul();
         BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
         battle->startBattle();
+        cout << "You have received 3 gold" << endl;
+        hero->appendGold(3);
+        
     }
     else if(enemySelection == 2) {
         fallenEthar* opponent = new fallenEthar();
         BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
         battle->startBattle();
+        cout << "You have received 4 gold" << endl;
+        hero->appendGold(4);
     }
     else if(enemySelection == 3) {
         KaiSon* opponent = new KaiSon();
         BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
         battle->startBattle();
+        cout << "You have received 5 gold" << endl;
+        hero->appendGold(5);
     }
     else if(enemySelection == 4) {
         Voidling* opponent = new Voidling();
         BattleDriver<Voidling>* battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
+        cout << "You have received 3 gold" << endl;
+        hero->appendGold(3);
     }
     else if(enemySelection == 5) {
         VoidWalker* opponent = new VoidWalker();
         BattleDriver<VoidWalker>* battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
+        cout << "You have received 4 gold" << endl;
+        hero->appendGold(4);
     }
 }
 
 void SpireDriver::miniBossRoom() {
-    if(currentSpireLevel == 20) {
+    if(currentSpireLevel == 10) {
+        Dellio* opponent = new Dellio();
+        BattleDriver<Dellio>* battle = new BattleDriver<Dellio>(hero, opponent);
+        battle->startBattle();
+        cout << "You have received 10 gold" << endl;
+        hero->appendGold(10);
+    }
+    else if(currentSpireLevel == 20) {
         Ragnar* opponent = new Ragnar();
         BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);
         battle->startBattle();
+        cout << "You have received 15 gold" << endl;
+        hero->appendGold(15);
     }
 }
 
 void SpireDriver::finalBossRoom() {
-    cout << "will code final boss" << endl;
+    if(currentSpireLevel == 25) {
+        Diallos* opponent = new Diallos();
+        BattleDriver<Diallos>* battle = new BattleDriver<Diallos>(hero, opponent);
+        battle->startBattle();
+    }
 }
