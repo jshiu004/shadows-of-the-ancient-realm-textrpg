@@ -25,9 +25,21 @@ class BattleDriver {
     private:
         UserCharacter* userCharPointer;
         T1* enemyCharPointer;
+        int userMoveSelection; 
+        int enemyMoveSelection;
+        int damage;
     public:
-        BattleDriver(UserCharacter* UserChar , T1* EnemyChar) : userCharPointer(UserChar), enemyCharPointer(EnemyChar) {}
+        BattleDriver(UserCharacter* UserChar , T1* EnemyChar) : userCharPointer(UserChar), enemyCharPointer(EnemyChar),userMoveSelection(0),enemyMoveSelection(0),damage(0) {}
         void startBattle();
+        void outputFighters();
+        void outputFighterHealth();
+        void outputUserChoices();
+        void inputUserKnightChoices();
+        void inputUserRogueChoices();
+        void inputUserArcherChoices();
+        void inputUserMageChoices();
+        void enemyVoidlingChoices();
+        void enemyEtharSoulChoices();
 };
 
 #endif
