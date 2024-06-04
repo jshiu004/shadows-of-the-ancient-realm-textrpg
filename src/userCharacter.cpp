@@ -18,7 +18,7 @@ void UserCharacter::levelUp(){
     cout<<"You leveled up to LV:"<<getLevel()<<endl;
     cout<<"Select a stat to improve!"<<endl;
     cout<<"1.Health/MaxHealth"<<endl;
-    cout<<"2.Strenght"<<endl;
+    cout<<"2.Strength"<<endl;
     cout<<"3.Wisdom"<<endl;
     cout<<"4.Defnese"<<endl;
     cout<<"5.Speed"<<endl;
