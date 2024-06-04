@@ -1,4 +1,5 @@
 #include "../header/storyDriver.hpp"
+#include "etharSoul.cpp"
 #include <iostream>
 #include <string>
 using namespace std;
@@ -7,25 +8,38 @@ using namespace std;
 template <typename T1>
 void StoryDriver<T1>::startStory() {
     //Start story by giving backstory on Diallos and the Ancient Realm
+    printBorder();
     cout << "Welcome to Shadows Of the Ancient Realm! Let us begin this tale..." << endl;
     printBorder();
     cout << "In the ancient realm of Aldoria, King Diallos ruled with kindness and bravery." << endl;
     cout << "But beneath this noble facade, he had mischievous ambitions to conquer the rest of the continent of Azeroth. " << endl;
     printBorder();
+    continueStory();
+    printBorder();
     cout << "Driven by his ambition, Diallos found an ancient artifact from centuries ago, the crown of the fallen. " << endl;
     cout << "This crown was said to hold tremendous power to whoever wore it" << endl;
+    printBorder();
+    continueStory();
     printBorder();
     cout << "Diallos then slipped the crown onto his head, where he was possessed by the ancient void king" << endl;
     cout << ",fully corrupting Diallos to how he is known now as the Ruined King." << endl;
     printBorder();
+    continueStory();
+    printBorder();
     cout << "The crown granted Diallos the ancient powers of the void king" << endl;
     cout << ",which he used to corrupt his people, turning them into his massive army." << endl;
+    printBorder();
+    continueStory();
     printBorder();
     cout << "Years after conquering the neighboring towns and kingdoms, Diallos has become one of the strongest rulers in all of Azeroth." << endl;
     cout << "While his army is out doing his bidding, he sits at the top of a spire, looking over his land." << endl;
     printBorder();
+    continueStory();
+    printBorder();
     cout << "No one has been brave enough to step up and defeat Diallos " << endl;
     cout << ",until an unexpected hero emerges to take on the challenge of scaling the spire and finally confronting the Ruined King." << endl;
+    printBorder();
+    continueStory();
     printBorder();
     outputNextStorySection();
 }
@@ -34,12 +48,6 @@ template<typename T1>
 void StoryDriver<T1>::printBorder() {
     cout << "----------------------------------------------------------------------------------------------------------------------------------------" << endl;
 }
-
-template<typename T1>
-void StoryDriver<T1>::printUserResponse() {
-    cout << "You responded: " << userResponse << endl;
-}
-
 
 template<typename T1>
 int StoryDriver<T1>::getResponse() {
@@ -54,23 +62,41 @@ int StoryDriver<T1>::getResponse() {
 }
 
 template<typename T1>
+int StoryDriver<T1>::continueStory() {
+    cout << "Please press 1 to continue: " << endl;
+    cin >> this->userResponse;
+    while (cin.fail() or this->userResponse < 1 or this->userResponse > 1) {
+                    cout << "Invalid input. Please enter 1:" << endl;
+                    cin.clear(); 
+                    cin>>this->userResponse;
+            }
+    return this->userResponse;
+}
+
+template<typename T1>
 void StoryDriver<T1>::outputNextStorySection() {
     switch (currChapter) {
         case 1:
+           printBorder(); 
            cout << "Chapter 1: Start of the Hero's Journey" << endl << endl;
            printBorder();
            printBackstory();
+           continueStory();
            currChapter++;
         case 2:
+            printBorder();
             cout << "Chapter 2: Portal to the Ancient Realm" << endl << endl;
             printBorder();
             cout << "You rush to the cave , where you see the eerie entrance." << endl;
             cout << "Once you are inside, you see no sign of the archaeologists." << endl;
             printBorder();
+            continueStory();
             cout << "you find what seems like this is one of the few artifacts that have been uncovered by the archaeologists." << endl;
             cout << endl;
             printBorder();
             caveItemSelection();
+            printBorder();
+            continueStory();
            //Continue with story in the cave
             printBorder();
             cout << "You decide to continue traveling deeper into the cave, where the entrance suddenly collapses!" << endl;
@@ -83,20 +109,25 @@ void StoryDriver<T1>::outputNextStorySection() {
             if (this->getResponse() == 1){
                 cout << "You find a voidling creature! A spawn of Diallos' army.. You must fight, Get Ready!!" << endl;
                 CaveBattle();
+                // cout <<"You have deafeated the Voidling!!" << endl;
             }
             else {
                 printBorder();
                 cout << "You continue to venture through the right side of the cave..." << endl;
             }
-            printBorder();
             cin.clear();
             //Continues venturing into cave
+            printBorder();
+            continueStory();
+             printBorder();
             cout << "You find no traces of any life, but you hear eerie whispers saying “Enter the portal…”." << endl;
             cout << "you decide to follow the voice, where you find a magical portal gleaming in a purple glow." << endl;
             printBorder();
             cout << "You enter the portal, where you are taken through the Realm of Transport!" << endl;
             cout << "You stumble upon a destroyed village, where you collapse on the ground," << endl;
             cout << "but the last thing you remember was hearing a cry for help saying “You must defeat Diallos! You are Azeroth's last hope!”" << endl;
+            printBorder();
+            continueStory();
             printBorder();
             currChapter++;
         case 3:
@@ -105,21 +136,34 @@ void StoryDriver<T1>::outputNextStorySection() {
             cout << "As you lay there trying to piece together what happened, you hear the doorknob being turned." << endl;
             cout << "The door opens, and you see two creatures that look like humans, but their bodies are made of mist and shadow." << endl;
             cout << "They introduce themselves as Carson and Bryce." << endl;
+            printBorder();
+            continueStory();
+            printBorder();
             cout << "You're equally confused as you don't look like the creatures in this dimension, but Carson and Bryce don't seem surprised." << endl;
             cout << "They explain that they found you passed out in the middle of a field." << endl;
             printBorder();
+            continueStory();
+            printBorder();
             cout << "You ask Carson and Bryce why they look so different." << endl;
             cout << "They reveal that they are Etharians, a race of ethereal beings." << endl;
+            printBorder();
+            continueStory();
+            printBorder();
             cout << "They explain that in this dimension, Etharians used to look like normal humans until Diallos stripped their souls from their bodies." << endl;
             cout << "After assassinating the 45th King Phiholt, Diallos took rule over Ethar and enslaved the Etharians using the power of an ancient crown." << endl;
             cout << "Now, Diallos rules from a spire in the middle of Ethar, guarded by his loyal warriors and imprisoning the most powerful Etharians." << endl;
+            printBorder();
+            continueStory();
             printBorder();
             cout << "Carson and Bryce reveal that the only hope of escaping Diallos' rule lies in the Spire, most likely at the top floor where the crown is." << endl;
             cout << "They point outside, and you see the Spire looming in the distance." << endl;
             cout << "Carson and Bryce offer to take you to the Spire." << endl;
             printBorder();
+            continueStory();
+            printBorder();
             cout << "Before you and the two Etharians leave for the Spire, they ask if you would like to train first.." << endl;
             cout << "Would you like to train with Bryce and Carson?" << endl;
+            printBorder();
             cout << "1. Yes, train with them.." << endl;
             cout << "2. No, Travel to the Spire now.." << endl;
                 if (this->getResponse() == 1){
@@ -130,12 +174,14 @@ void StoryDriver<T1>::outputNextStorySection() {
                     cout << "You decided to continue your journey with Carson and Bryce to the spire..." << endl;
                 }
             printBorder();
-            cout << "After a few days of traveling, you finally made it to the Spire. Carson and Bryce wish you luck and have given you the Blessing of the Etharians." << endl;
+            cout << "After days of traveling, you finally made it to the Spire. Carson and Bryce wish you luck and have given you the Blessing of the Etharians." << endl;
             userCharPointer->appendStrength(3);
             cout << "The Blessing of the Etharians has granted you +3 Strength!" << endl;
             printBorder();
             cout << "Carson and Bryce said they will be with you until the very end in spirit... Their story has inspired you.." << endl;
             cout << "You have made it to the Spire, " << userCharPointer->getClassName() << " " << userCharPointer->getName() << "! Good luck on your Journey and may you defeat Diallos.."<<endl;
+            printBorder();
+            continueStory();
             printBorder();
             currChapter++;
             ;
@@ -166,24 +212,15 @@ void StoryDriver<T1>::userVictoryStory() {
 
 template<typename T1>
 void StoryDriver<T1>::CaveBattle(){
-    Voidling* tempEnemy = new Voidling();
+    Voidling* tempEnemyVoidling = new Voidling();
+    BattleDriver<Voidling>* tempBattle1 = new BattleDriver<Voidling>(userCharPointer,tempEnemyVoidling);
+    tempBattle1->startBattle();
 
-            if( userCharPointer->getClassName() == "Knight"){
-                BattleDriver<Knight,Voidling>* tempBattle = new BattleDriver<Knight,Voidling>(userCharPointer,tempEnemy);
-                tempBattle->startBattle();
-            }
-            // else if( userCharPointer->getClassName() == "Archer"){
-            //     BattleDriver<Archer,Voidling>* tempBattle = new BattleDriver<Archer,Voidling>(userCharPointer,tempEnemy);
-            //     tempBattle->startBattle();
-            // }
-            // else if( userCharPointer->getClassName() == "Rogue"){
-            //     BattleDriver<Rogue,Voidling>* tempBattle = new BattleDriver<Rogue,Voidling>(userCharPointer,tempEnemy);
-            //     tempBattle->startBattle();
-            // }
-            // else if( userCharPointer->getClassName() == "Mage"){
-            //     BattleDriver<Mage,Voidling>* tempBattle = new BattleDriver<Mage,Voidling>(userCharPointer,tempEnemy);
-            //     tempBattle->startBattle();
-            // }
+    // etharSoul* tempEthar = new etharSoul();
+    // BattleDriver<etharSoul>* tempBattle2 = new BattleDriver<etharSoul>(userCharPointer,tempEthar);
+    // tempBattle2->startBattle();
+        
+      
 }
 
 template<typename T1>
