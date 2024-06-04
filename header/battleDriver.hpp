@@ -40,6 +40,13 @@ class BattleDriver {
         void inputUserMageChoices();
         void enemyVoidlingChoices();
         void enemyEtharSoulChoices();
+        void enemyVoidWalkerChoices();
+        void enemyFallenEtharChoices();
+        void enemyKaiSonChoices();
+        void enemyRagnarChoices();
+        void enemyDellioChoices();
+        void enemyDiallosChoices();
+        void endBattleWinner();
 };
 
 #endif

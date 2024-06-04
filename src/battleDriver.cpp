@@ -22,21 +22,33 @@ void BattleDriver<T1>::startBattle() {
 
     static int turnCounter=0; 
 
+    outputFighters();
+
     if(userCharPointer->getSpeed() < enemyCharPointer->getSpeed()){
         turnCounter = 1;
     }
 
-    outputFighters();
+
 
 
     //will go until someone dies
     while(userCharPointer->getHealth()>0 && enemyCharPointer->getHealth() >0){
 
-        outputFighterHealth();
-
         //user turn
         if(turnCounter%2 == 0){
 
+            cout<<"-------------------------------------------------"<<endl;
+            cout << "Enter 1 to continue to your turn." << endl;
+            cout<<"-------------------------------------------------"<<endl;
+            cin>>userMoveSelection;
+            while (cin.fail() || userMoveSelection != 1) {
+                    cout << "Invalid input. Please enter 1." << endl;
+                    cin.clear(); 
+                    cin.ignore();
+                    cin>>userMoveSelection;
+            }
+            
+            outputFighterHealth();
             //section outputs userturns
             outputUserChoices();
 
@@ -61,6 +73,11 @@ void BattleDriver<T1>::startBattle() {
             }
 
             //sets to next players turn
+            turnCounter++;
+
+        }//enemies turn 
+        else{
+            
             cout<<"-------------------------------------------------"<<endl;
             cout << "Enter 1 to continue to enemy's turn." << endl;
             cout<<"-------------------------------------------------"<<endl;
@@ -71,10 +88,7 @@ void BattleDriver<T1>::startBattle() {
                     cin.ignore();
                     cin>>userMoveSelection;
             }
-            turnCounter++;
-        }//enemies turn 
-        else{
-            
+
             //random between 1 and 4
             enemyMoveSelection= rand()%(4-1) + 1;    
 
@@ -83,140 +97,47 @@ void BattleDriver<T1>::startBattle() {
             }else if(enemyCharPointer->getName() == "Ethar Soul"){
                 enemyEtharSoulChoices();
             }else if(enemyCharPointer->getName() == "Void Walker"){
-                if(enemyMoveSelection%2==0){
-                    damage = 1 + (enemyCharPointer->getStrength() * 1.5) - (userCharPointer->getDefense() * 0.5) ;
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth(damage * -1);
-                    }
-                }else{
-                    damage = 1 + (enemyCharPointer->getWisdom() * 1.5) - (userCharPointer->getDefense()*0.5);
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth(damage * -1);
-                    }
-                }
+                enemyVoidWalkerChoices();
             }else if(enemyCharPointer->getName() == "Fallen Ethar"){
-                if(enemyMoveSelection%2==0){
-                    damage = userCharPointer->getStrength()-5;
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else{
-                    damage =  userCharPointer->getWisdom()-5;
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }
+                enemyEtharSoulChoices();
             }else if(enemyCharPointer->getName() == "Kaison"){
-                if(enemyMoveSelection==1){
-                    damage = 5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else if(enemyMoveSelection==2){
-                    damage =  5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else if(enemyMoveSelection==3){
-                    damage = enemyCharPointer->getSpeed() - userCharPointer->getSpeed();
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else{
-                    damage = 3 + userCharPointer->getHealth()/8;
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }
+                enemyKaiSonChoices();
             }else if(enemyCharPointer->getName() == "Ragnar"){
-                if(enemyMoveSelection==1){
-                    damage = 2.5 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth(damage * -1);
-                    }
-                }else if(enemyMoveSelection==2){
-                    damage = 3.0 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth(damage * -1);
-                    }
-                }else if(enemyMoveSelection==3){
-                    damage = (1.0 + (enemyCharPointer->getStrength() * 0.5) - userCharPointer->getDefense())*3;
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth(damage * -1);
-                    }
-                }else{
-                    damage = 5.0 + (enemyCharPointer->getStrength() * 3.0) - userCharPointer->getDefense()-userCharPointer->getLevel();
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth(damage * -1);
-                        enemyCharPointer->appendCurrentHealth(damage * -1/4);
-                    }
-                }
+                enemyRagnarChoices();
             }else if(enemyCharPointer->getName() == "Dellio"){
-                if(enemyMoveSelection==1){
-                    damage = 2.5 + (userCharPointer->getStrength()*1.5);
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else if(enemyMoveSelection==2){
-                    damage = 3+ (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense() - userCharPointer->getLevel());
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else if(enemyMoveSelection==3){
-                    damage = (1.0 + (userCharPointer->getStrength() * 0.5)) * 3 ; 
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth(damage * -1);
-                    }
-                }else{
-                    damage = 5.0 + ((enemyCharPointer->getStrength()-userCharPointer->getStrength()) * 3.0);
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                        enemyCharPointer->appendCurrentHealth((damage * -1/4));
-                    }
-                }
+                enemyDellioChoices();
             }else //(enemyCharPointer->getName() == "Diallos")
             {
-                if(enemyMoveSelection==1){
-                    damage = 5 + (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else if(enemyMoveSelection==2){
-                    damage =  10 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else if(enemyMoveSelection==3){
-                    damage = 15;
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }else{
-                    damage = 30 - userCharPointer->getSpeed()*userCharPointer->getLevel();
-                    if(damage > 0){
-                        userCharPointer->appendCurrentHealth((damage * -1));
-                    }
-                }
-            }
-
-            cout<<"-------------------------------------------------"<<endl;
-            cout << "Enter 1 to continue to your turn." << endl;
-            cout<<"-------------------------------------------------"<<endl;
-            cin>>userMoveSelection;
-            while (cin.fail() || userMoveSelection != 1) {
-                    cout << "Invalid input. Please enter 1." << endl;
-                    cin.clear(); 
-                    cin.ignore();
-                    cin>>userMoveSelection;
+                enemyDiallosChoices();
             }
 
             turnCounter++;
 
         }
     }
+
+    endBattleWinner();
     
 }
 
+template <typename T1>
+void BattleDriver<T1>::endBattleWinner() {
+    if(userCharPointer->getHealth()<=0){
+        cout<<"-------------------------------------------------"<<endl;
+        cout << "You were slain by " <<enemyCharPointer->getEnemyRank()<<" "<<enemyCharPointer->getName()<< endl;
+        cout<<"-------------------------------------------------"<<endl;
+    }else{
+        cout<<"-------------------------------------------------"<<endl;
+        cout<<"You slain " <<enemyCharPointer->getEnemyRank()<<" "<<enemyCharPointer->getName()<< endl;
+        cout<<"You gained "<<enemyCharPointer->getDroppedXp()<<" XP and "<<enemyCharPointer->getDroppedGold()<<" gold"<<endl;
+        cout<<"-------------------------------------------------"<<endl;
+        userCharPointer->appendXP(enemyCharPointer->getDroppedXp());
+        userCharPointer->appendGold(enemyCharPointer->getDroppedGold());
+        while(userCharPointer->getXp()>=100){
+            userCharPointer->levelUp();
+        }
+    }
+}
 
 template <typename T1>
 void BattleDriver<T1>::outputFighters() {
@@ -235,7 +156,7 @@ void BattleDriver<T1>::outputFighterHealth() {
 
 template <typename T1>
 void BattleDriver<T1>::outputUserChoices() {
-    cout<<"-------------------------------------------------"<<endl;
+    // cout<<"-------------------------------------------------"<<endl;
     cout<<"Its your turn, select a move!"<<endl;
     if(userCharPointer->getClassName() == "Knight"){
         cout<<"1.Slash"<<endl;
@@ -267,7 +188,7 @@ void BattleDriver<T1>::inputUserKnightChoices() {
         damage = 3 * userCharPointer->getLevel() + (userCharPointer->getStrength() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Slash did "<<damage<<" damage."<<endl;
+            cout<<"Slash dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -279,7 +200,7 @@ void BattleDriver<T1>::inputUserKnightChoices() {
         damage = 3 * userCharPointer->getLevel() + (userCharPointer->getDefense() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Shield Slam did "<<damage<<" damage."<<endl;
+            cout<<"Shield Slam dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -291,7 +212,7 @@ void BattleDriver<T1>::inputUserKnightChoices() {
         damage = 6 * userCharPointer->getLevel() + (userCharPointer->getStrength() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Whirlwind did "<<damage<<" damage."<<endl;
+            cout<<"Whirlwind dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -303,7 +224,7 @@ void BattleDriver<T1>::inputUserKnightChoices() {
         damage = 4 * userCharPointer->getLevel() + (userCharPointer->getStrength());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Thunder Clap did "<<damage<<" damage."<<endl;
+            cout<<"Thunder Clap dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -321,7 +242,7 @@ void BattleDriver<T1>::inputUserRogueChoices() {
         damage = 4.5 * userCharPointer->getLevel() + (userCharPointer->getSpeed() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Sneaky Dagger did "<<damage<<" damage."<<endl;
+            cout<<"Sneaky Dagger dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -333,7 +254,7 @@ void BattleDriver<T1>::inputUserRogueChoices() {
         damage = 2.5 * userCharPointer->getSpeed();
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Shadow Step did "<<damage<<" damage."<<endl;
+            cout<<"Shadow Step dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -345,7 +266,7 @@ void BattleDriver<T1>::inputUserRogueChoices() {
         damage = 3 * userCharPointer->getLevel() + (userCharPointer->getStrength() + userCharPointer->getSpeed() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Sinister Slash did "<<damage<<" damage."<<endl;
+            cout<<"Sinister Slash dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -357,7 +278,7 @@ void BattleDriver<T1>::inputUserRogueChoices() {
         damage =  userCharPointer->getLevel() * (userCharPointer->getStrength()/2) + userCharPointer->getSpeed();
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Eviscerate did "<<damage<<" damage."<<endl;
+            cout<<"Eviscerate dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -374,7 +295,7 @@ void BattleDriver<T1>::inputUserMageChoices() {
         damage = 3 * userCharPointer->getLevel() + (userCharPointer->getWisdom() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Fireball did "<<damage<<" damage."<<endl;
+            cout<<"Fireball dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -386,7 +307,7 @@ void BattleDriver<T1>::inputUserMageChoices() {
         damage = 2 * userCharPointer->getLevel() + (enemyCharPointer->getHealth()/8);
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Frostbolt did "<<damage<<" damage."<<endl;
+            cout<<"Frostbolt dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -398,7 +319,7 @@ void BattleDriver<T1>::inputUserMageChoices() {
         damage = 1.5 * userCharPointer->getLevel() + (userCharPointer->getWisdom() + (enemyCharPointer->getHealth()/4));
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Arcane Blast did "<<damage<<" damage."<<endl;
+            cout<<"Arcane Blast dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -410,7 +331,7 @@ void BattleDriver<T1>::inputUserMageChoices() {
         damage = userCharPointer->getLevel() * userCharPointer->getWisdom();
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Elemental Strike did "<<damage<<" damage."<<endl;
+            cout<<"Elemental Strike dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -427,7 +348,7 @@ void BattleDriver<T1>::inputUserArcherChoices() {
         damage = 2.5 * userCharPointer->getLevel() + (userCharPointer->getStrength() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Explosive Bolt did "<<damage<<" damage."<<endl;
+            cout<<"Explosive Bolt dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -439,7 +360,7 @@ void BattleDriver<T1>::inputUserArcherChoices() {
         damage = userCharPointer->getLevel() * 2;
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Piercing Arrow did "<<damage<<" damage."<<endl;
+            cout<<"Piercing Arrow dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -451,7 +372,7 @@ void BattleDriver<T1>::inputUserArcherChoices() {
         damage = 1.5 * userCharPointer->getLevel() + (userCharPointer->getStrength() + userCharPointer->getSpeed() - enemyCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Volley did "<<damage<<" damage."<<endl;
+            cout<<"Volley dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -463,7 +384,7 @@ void BattleDriver<T1>::inputUserArcherChoices() {
         damage = 2.5 * userCharPointer->getWisdom() + (enemyCharPointer->getHealth()/6 - enemyCharPointer->getDefense()/6);
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
-            cout<<"Arcane Shot did "<<damage<<" damage."<<endl;
+            cout<<"Arcane Shot dealt "<<damage<<" damage."<<endl;
             cout<<"-------------------------------------------------"<<endl;
             enemyCharPointer->appendCurrentHealth((damage * -1));
         }else{
@@ -481,7 +402,7 @@ void BattleDriver<T1>::enemyVoidlingChoices() {
         cout<<"-------------------------------------------------"<<endl;
         cout<<"Voidling void bit you for "<<damage<<" damage."<<endl;
         cout<<"-------------------------------------------------"<<endl;
-        enemyCharPointer->appendCurrentHealth((damage * -1));
+        userCharPointer->appendCurrentHealth((damage * -1));
     }else{
         cout<<"-------------------------------------------------"<<endl;
         cout<<"Voidling did no damage to you."<<endl;
@@ -496,10 +417,289 @@ void BattleDriver<T1>::enemyEtharSoulChoices() {
         cout<<"-------------------------------------------------"<<endl;
         cout<<"Ethar Soul agoinizes you for "<<damage<<" damage."<<endl;
         cout<<"-------------------------------------------------"<<endl;
-        enemyCharPointer->appendCurrentHealth((damage * -1));
+        userCharPointer->appendCurrentHealth((damage * -1));
     }else{
         cout<<"-------------------------------------------------"<<endl;
         cout<<"Ethar Soul did no damage to you."<<endl;
         cout<<"-------------------------------------------------"<<endl;
     }
 }
+
+template <typename T1>
+void BattleDriver<T1>::enemyVoidWalkerChoices() {
+    if(enemyMoveSelection%2==0){
+        damage = 1 + (enemyCharPointer->getStrength() * 1.5) - (userCharPointer->getDefense() * 0.5) ;
+    if(damage > 0){
+        cout<<"-------------------------------------------------"<<endl;
+        cout<<"Void Walker corrupts you for "<<damage<<" damage."<<endl;
+        cout<<"-------------------------------------------------"<<endl;
+        userCharPointer->appendCurrentHealth((damage * -1));
+    }else{
+        cout<<"-------------------------------------------------"<<endl;
+        cout<<"Void Walker did no damage to you."<<endl;
+        cout<<"-------------------------------------------------"<<endl;
+    }
+    }else{
+        damage = 1 + (enemyCharPointer->getWisdom() * 1.5) - (userCharPointer->getDefense()*0.5);
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Void Walker enegy drains you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Void Walker did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }
+}
+
+template <typename T1>
+void BattleDriver<T1>::enemyFallenEtharChoices() {
+    if(enemyMoveSelection%2==0){
+        damage = userCharPointer->getStrength()-5;
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Fallen Ethar strikes you with light for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Fallen Ethar did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else{
+        damage =  userCharPointer->getWisdom()-5;
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Fallen Ethar strikes you with darkness for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Fallen Ethar did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }
+}
+
+template <typename T1>
+void BattleDriver<T1>::enemyKaiSonChoices() {
+    if(enemyMoveSelection==1){
+        damage = 5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon's void seaker hits you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==2){
+        damage =  5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon's void rain hits you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==3){
+        damage = enemyCharPointer->getSpeed() - userCharPointer->getSpeed();
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon void shifts you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else{
+        damage = 3 + userCharPointer->getHealth()/8;
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon void surges you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"KaiSon did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }
+}
+
+template <typename T1>
+void BattleDriver<T1>::enemyRagnarChoices() {
+    if(enemyMoveSelection==1){
+        damage = 2.5 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar overheats dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==2){
+        damage = 3.0 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar's casts pyroclasm dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==3){
+        damage = (1.0 + (enemyCharPointer->getStrength() * 0.5) - userCharPointer->getDefense())*3;
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar uses flamethrower dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else{
+        damage = 5.0 + (enemyCharPointer->getStrength() * 3.0) - userCharPointer->getDefense()-userCharPointer->getLevel();
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar fire slams you dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth(damage * -1);
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar took "<<damage/4<<" recoil damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            enemyCharPointer->appendCurrentHealth(damage * -1/4);
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Ragnar did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }
+}
+
+template <typename T1>
+void BattleDriver<T1>::enemyDellioChoices() {
+    if(enemyMoveSelection==1){
+        damage = 2.5 + (userCharPointer->getStrength()*1.5);
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio slashes his nether blade dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==2){
+        damage = 3+ (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense() - userCharPointer->getLevel());
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio's inferno burns you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==3){
+        damage = (1.0 + (userCharPointer->getStrength() * 0.5)) * 3 ; 
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio's rain of fire hits you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else{
+        damage = 5.0 + ((enemyCharPointer->getStrength()-userCharPointer->getStrength()) * 3.0);
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio casts blazing death dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth(damage * -1);
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio took "<<damage/4<<" recoil damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            enemyCharPointer->appendCurrentHealth(damage * -1/4);
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Dellio did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }
+}
+
+template <typename T1>
+void BattleDriver<T1>::enemyDiallosChoices() {
+    if(enemyMoveSelection==1){
+        damage = 5 + (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos' hellfire burns you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==2){
+        damage =  10 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos' null sphere hit you for "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else if(enemyMoveSelection==3){
+        damage = 15;
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos' cast black death dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth((damage * -1));
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos' did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }else{
+        damage = 30 - userCharPointer->getSpeed()*userCharPointer->getLevel();
+        if(damage > 0){
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos' rift walks dealing "<<damage<<" damage."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+            userCharPointer->appendCurrentHealth(damage * -1);
+        }else{
+            cout<<"-------------------------------------------------"<<endl;
+            cout<<"Diallos did no damage to you."<<endl;
+            cout<<"-------------------------------------------------"<<endl;
+        }
+    }
+}
+

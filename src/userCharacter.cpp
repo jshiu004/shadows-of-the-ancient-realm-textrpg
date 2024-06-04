@@ -27,7 +27,8 @@ void UserCharacter::levelUp(){
     cin>>levelUpSelection;
     while (cin.fail() || levelUpSelection < 1 || levelUpSelection > 5) {
         cout << "Invalid input. Please enter 1, 2, 3, 4, or 5." << endl;
-        cin.clear(); 
+        cin.clear();
+        cin.ignore();
         cin>>levelUpSelection;
     }
 
@@ -43,6 +44,8 @@ void UserCharacter::levelUp(){
     }else{
         appendSpeed(2);
     }
+
+    currentXp+=-100;
 
 }
 
