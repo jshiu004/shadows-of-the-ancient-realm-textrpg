@@ -22,6 +22,10 @@ class UserCharacter : public Character {
         double getMaxHealth();
         void appendMaxHealth(const double& health);
         string getClassName();
+        void printInventory();
+        void useItem();
+        
+
 };
 
 

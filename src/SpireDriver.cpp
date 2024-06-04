@@ -26,7 +26,18 @@ void SpireDriver::Spire_Runner() {
         }
         else {
             printUserStats();
-            printUserInventory();
+            //printUserInventory();
+            cout << "Would you like to check your inventory? y or n ";
+            char choice;
+            cin >> choice;
+            while((choice != 'y' && choice != 'n') || cin.fail()) {
+                cout << "Invalid selection, please enter y or n" << endl;
+                cin.clear();
+                cin >> choice;
+            }
+            if(choice == 'y') {
+                hero->useItem();
+            }
             vector<int> roomOptionsList = printNextSpireLevelOption();
             int userSelection;
             cin >> userSelection;
@@ -36,6 +47,7 @@ void SpireDriver::Spire_Runner() {
                 cin >> userSelection;
             }
             if(roomOptionsList[userSelection - 1] == 1) {
+
                 vendorRoom();
             }
             else if(roomOptionsList[userSelection - 1] == 2) {
@@ -50,9 +62,12 @@ void SpireDriver::Spire_Runner() {
             else if(roomOptionsList[userSelection - 1] == 5) {
                 restingRoom();
             }
+            
         }
     }
     currentSpireLevel++;
+
+
 }
 
 void SpireDriver::startSpireStages() {
@@ -85,7 +100,7 @@ vector<int> SpireDriver::printNextSpireLevelOption() {
             listOfRoomOptions.push_back(2);
         }
         else if(randomEventChooser == 3) {
-            roomOption = "Meet an allie and learn more about the lore of the world";
+            roomOption = "Meet an ally and learn more about the lore of the world ";
             listOfRoomOptions.push_back(3);
         }
         else if(randomEventChooser == 4) {
@@ -122,9 +137,7 @@ void SpireDriver::printUserStats() {
 void SpireDriver::printUserInventory() {
     cout << "---------USER INVENTORY----------" << endl;
     cout << "items: ";
-    for(int i = 0; i < 8; i++) {
-        cout << hero->userItems[i] << ", ";
-    }
+    hero->printInventory();
 }
 
 void SpireDriver::printCurrentRoom() {
@@ -132,7 +145,40 @@ void SpireDriver::printCurrentRoom() {
 }
 
 void SpireDriver::restingRoom() {
-    cout << "will code resting room" << endl;
+    srand(time(0));
+    int randomMessageChooser = (rand()*5) + 1;
+    if(randomMessageChooser == 1) {
+        cout << "Welcome to the resting room. Feel free to take a little break and recover from all your battles." << endl;  
+    }
+    else if(randomMessageChooser == 2) {
+        cout << "Greetings! Please take some time to heal and prepare for the fights to come." << endl;
+    }
+    else if(randomMessageChooser == 3) {
+        cout << "Woah there! You look like you need a break. Have a seat." << endl;
+    }
+    else if(randomMessageChooser == 4) {
+        cout << "Take a moment and recover friend, you look like you need it." << endl;
+    }
+    else if(randomMessageChooser == 5) {   
+        cout << "Time to heal! Take a little break and recuperate." << endl;
+    }
+
+    if(hero->getHealth() == hero->getMaxHealth()) {
+        cout <<"Looks like your health is already full. Time to move on!" << endl;
+    }
+    else if (hero->getHealth() < hero->getMaxHealth()) {
+        int healAmount = hero->getMaxHealth()/4;
+        if(hero->getHealth() + healAmount >= hero->getMaxHealth()) {
+            healAmount = hero->getMaxHealth() - hero->getHealth();
+            hero->appendCurrentHealth(healAmount);
+            cout << "You healed to full health!" << endl;
+        }
+        else{
+            hero->appendCurrentHealth(healAmount);
+            cout << "You healed " << healAmount << " health!" << endl;
+
+        }
+    }
 }
 
 void SpireDriver::lootRoom() {
@@ -191,27 +237,27 @@ void SpireDriver::basicCombatEncounter() {
     int enemySelection = (rand()*5) + 1;
     if(enemySelection == 1) {
         etharSoul* opponent = new etharSoul();
-        BattleDriver<etharSoul*> battle = new BattleDriver<etharSoul>(hero, opponent);
+        BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 2) {
         fallenEthar* opponent = new fallenEthar();
-        BattleDriver<fallenEthar*> battle = new BattleDriver<fallenEthar>(hero, opponent);
+        BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 3) {
         KaiSon* opponent = new KaiSon();
-        BattleDriver<KaiSon*> battle = new BattleDriver<KaiSon>(hero, opponent);
+        BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 4) {
         Voidling* opponent = new Voidling();
-        BattleDriver<Voidling*> battle = new BattleDriver<Voidling>(hero, opponent);
+        BattleDriver<Voidling>* battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 5) {
         VoidWalker* opponent = new VoidWalker();
-        BattleDriver<VoidWalker*> battle = new BattleDriver<VoidWalker>(hero, opponent);
+        BattleDriver<VoidWalker>* battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
     }
 }
@@ -219,7 +265,7 @@ void SpireDriver::basicCombatEncounter() {
 void SpireDriver::miniBossRoom() {
     if(currentSpireLevel == 20) {
         Ragnar* opponent = new Ragnar();
-        BattleDriver<Ragnar*> battle = new BattleDriver<Ragnar>(hero, opponent);
+        BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);
         battle->startBattle();
     }
 }
