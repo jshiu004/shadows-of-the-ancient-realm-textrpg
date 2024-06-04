@@ -17,7 +17,7 @@ class StoryDriver {
         StoryDriver(T1* userChar) : currChapter(1), userResponse(0), characterType(userChar->getClassName()), userCharPointer(userChar) {}
         void startStory();
         void printBorder();
-        void printUserResponse();
+        int continueStory();
         int getResponse();
         void outputNextStorySection();
         void userDeathStory();
