@@ -1,5 +1,4 @@
 #include "../header/storyDriver.hpp"
-#include "etharSoul.cpp"
 #include <iostream>
 #include <string>
 using namespace std;
