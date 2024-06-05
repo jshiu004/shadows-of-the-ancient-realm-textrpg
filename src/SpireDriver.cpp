@@ -367,22 +367,25 @@ void SpireDriver<T1>::basicCombatEncounter() {
         etharSoul* opponent = new etharSoul();
         BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
         battle->startBattle();
-        
+        delete opponent;
     }
     else if(enemySelection == 2) {
         fallenEthar* opponent = new fallenEthar();
         BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
         battle->startBattle();
+        delete opponent;
     }
     else if(enemySelection == 3) {
         VoidWalker* opponent = new VoidWalker();
         BattleDriver<VoidWalker>* battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
+        delete opponent;
     }
     else if(enemySelection == 4) {
         Voidling* opponent = new Voidling();
         BattleDriver<Voidling>* battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
+        delete opponent;
     }
 }
 
@@ -392,16 +395,19 @@ void SpireDriver<T1>::miniBossRoom() {
         Ragnar* opponent = new Ragnar();
         BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);
         battle->startBattle();
+        delete opponent;
     }
     else if(currentSpireLevel == 15) {
         KaiSon* opponent = new KaiSon();
         BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
         battle->startBattle();
+        delete opponent;
     }
     else if(currentSpireLevel == 20) {
         Dellio* opponent = new Dellio();
         BattleDriver<Dellio>* battle = new BattleDriver<Dellio>(hero, opponent);
         battle->startBattle();
+        delete opponent;
     }
 }
 
@@ -411,5 +417,6 @@ void SpireDriver<T1>::finalBossRoom() {
         Diallos* opponent = new Diallos();
         BattleDriver<Diallos>* battle = new BattleDriver<Diallos>(hero, opponent);
         battle->startBattle();
+        delete opponent;
     }
 }
