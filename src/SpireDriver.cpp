@@ -8,6 +8,7 @@
 #include "../header/Ragnar.hpp"
 #include "../header/Voidling.hpp"
 #include "../header/VoidWalker.hpp"
+#include "../src/battleDriver.cpp"
 #include <string>
 #include <vector>
 #include <cstdlib>
@@ -18,6 +19,9 @@ SpireDriver::SpireDriver(UserCharacter* character): currentSpireLevel(1), hero(c
 
 void SpireDriver::Spire_Runner() {
     while(currentSpireLevel < 26) {
+        if(hero->getHealth() <= 0) {
+            break;
+        }
         if(currentSpireLevel == 25) {
             finalBossRoom();
         }
@@ -28,31 +32,42 @@ void SpireDriver::Spire_Runner() {
             printUserStats();
             printUserInventory();
             vector<int> roomOptionsList = printNextSpireLevelOption();
+            // for(int i = 0; i < roomOptionsList.size(); i++) {
+            //     cout << roomOptionsList[i];
+            // }
             int userSelection;
             cin >> userSelection;
+            // cout << "test" << endl;
             while((userSelection != 1 && userSelection != 2 && userSelection != 3) || cin.fail()) {
                 cout << "Invalid selection, please choose 1, 2, or 3" << endl;
                 cin.clear();
+                cin.ignore();
                 cin >> userSelection;
             }
+            // cout << "test" << endl;
             if(roomOptionsList[userSelection - 1] == 1) {
+                // cout << "test3" << endl;
                 vendorRoom();
             }
             else if(roomOptionsList[userSelection - 1] == 2) {
+                // cout << "test4" << endl;
                 lootRoom();
             }
             else if(roomOptionsList[userSelection - 1] == 3) {
+                // cout << "test5" << endl;
                 loreRoom();
             }
             else if(roomOptionsList[userSelection - 1] == 4) {
+                // cout << "test6" << endl;
                 basicCombatEncounter();
             }
             else if(roomOptionsList[userSelection - 1] == 5) {
+                // cout << "test7" << endl;
                 restingRoom();
             }
         }
+        currentSpireLevel++;
     }
-    currentSpireLevel++;
 }
 
 void SpireDriver::startSpireStages() {
@@ -66,16 +81,17 @@ vector<int> SpireDriver::printNextSpireLevelOption() {
     string roomOption;
     for(int i = 0; i < 3; i++) {
         if(i == 0) {
-            allRoomOptions += "Go Left: ";
+            allRoomOptions += "GO LEFT: ";
         }
         else if(i == 1) {
-            allRoomOptions += "Go Middle:  ";
+            allRoomOptions += " GO MIDDLE:  ";
         }
         else if(i == 2) {
-            allRoomOptions += "Go Right: ";
+            allRoomOptions += " GO RIGHT: ";
         }
 
-        int randomEventChooser = (rand()*5) + 1;
+        int randomEventChooser = (rand()%5) + 1;
+        // cout << "This is the random number" << randomEventChooser << endl;
         if(randomEventChooser == 1) {
             roomOption = "Meet a shop vendor ";
             listOfRoomOptions.push_back(1);
@@ -97,9 +113,15 @@ vector<int> SpireDriver::printNextSpireLevelOption() {
             listOfRoomOptions.push_back(5);
         }
         allRoomOptions += roomOption;
+        // for(int i = 0; i < listOfRoomOptions.size(); i++) {
+        // cout << listOfRoomOptions[i];
+        // }
     }
     cout << "Please choose an option: " << allRoomOptions << endl;
-    cout << "Click 1 for left option, 2 for middle option, 3 for right option";
+    cout << "Click 1 for left option, 2 for middle option, 3 for right option" << endl;
+    // for(int i = 0; i < listOfRoomOptions.size(); i++) {
+    //     cout << listOfRoomOptions[i];
+    // }
     return listOfRoomOptions;
 }
 
@@ -120,11 +142,7 @@ void SpireDriver::printUserStats() {
 }
 
 void SpireDriver::printUserInventory() {
-    cout << "---------USER INVENTORY----------" << endl;
-    cout << "items: ";
-    for(int i = 0; i < 8; i++) {
-        cout << hero->userItems[i] << ", ";
-    }
+    hero->printInventory();
 }
 
 void SpireDriver::printCurrentRoom() {
@@ -150,7 +168,7 @@ void SpireDriver::lootRoom() {
     } 
     else if(userChoice == "Yes") {
         srand(time(0));
-        int chestOutcome = (rand() * 4) + 1;
+        int chestOutcome = (rand() % 4) + 1;
         if(chestOutcome == 1) {
             if(hero->getHealth() < 90.0) {
                 hero->appendCurrentHealth(10.0);
@@ -188,7 +206,8 @@ void SpireDriver::vendorRoom() {
 
 void SpireDriver::basicCombatEncounter() {
     srand(time(0));
-    int enemySelection = (rand()*5) + 1;
+    int enemySelection = (rand()%5) + 1;
+    cout << enemySelection << endl;
     if(enemySelection == 1) {
         etharSoul* opponent = new etharSoul();
         BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
@@ -217,6 +236,11 @@ void SpireDriver::basicCombatEncounter() {
 }
 
 void SpireDriver::miniBossRoom() {
+    if(currentSpireLevel == 10) {
+        Dellio* opponent = new Dellio();
+        BattleDriver<Dellio>* battle = new BattleDriver<Dellio>(hero, opponent);
+        battle->startBattle();
+    }
     if(currentSpireLevel == 20) {
         Ragnar* opponent = new Ragnar();
         BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);

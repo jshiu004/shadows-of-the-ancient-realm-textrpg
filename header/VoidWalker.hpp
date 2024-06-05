@@ -1,5 +1,5 @@
 #ifndef VOIDWALKER_HPP
-#define VOIDWALKER
+#define VOIDWALKER_HPP
 #include "userCharacter.hpp"
 #include "enemyCharacter.hpp"
 

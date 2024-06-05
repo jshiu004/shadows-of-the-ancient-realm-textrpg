@@ -2,6 +2,9 @@
 #define USERCHARACTER_HPP
 #include "character.hpp"
 
+#include <iostream>
+using namespace std;
+
 class UserCharacter : public Character {
     private:
         string userItems[8];
@@ -22,6 +25,7 @@ class UserCharacter : public Character {
         double getMaxHealth();
         void appendMaxHealth(const double& health);
         string getClassName();
+        void printInventory();
 };
 
 

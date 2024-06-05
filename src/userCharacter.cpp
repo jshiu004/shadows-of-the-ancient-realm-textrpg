@@ -31,6 +31,14 @@ int UserCharacter::getLevel(){
     return currentLevel;
 }
 
+void UserCharacter::printInventory(){
+    cout << "---------USER INVENTORY----------" << endl;
+    cout << "items: \n";
+    for(int i = 0; i < 8; i++) {
+        cout << i + 1  << ". " << userItems[i] << "\n";
+    }
+}
+
 void UserCharacter::addItem(const string& itemName){
     for(int i = 0; i < 8; i++) {
         if (userItems[i] == "") {
