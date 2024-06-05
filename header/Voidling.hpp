@@ -1,5 +1,5 @@
 #ifndef VOIDLING_HPP
-#define VOIDLING
+#define VOIDLING_HPP
 #include "userCharacter.hpp"
 #include "enemyCharacter.hpp"
 

@@ -1,5 +1,5 @@
 #ifndef RAGNAR_HPP
-#define RAGNAR
+#define RAGNAR_HPP
 #include "userCharacter.hpp"
 #include "enemyCharacter.hpp"
 

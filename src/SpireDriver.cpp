@@ -66,8 +66,20 @@ void SpireDriver::Spire_Runner() {
             }
             
         }
+        if(hero->getHealth() <=0) {
+            cout << "YOU HAVE DIED!\nGAME OVER." << endl;
+            break;
+        }
+        
+        hero->appendXP(50);
+        if(hero->getXp() >= 100) {
+            cout << "You have leveled up!" << endl;
+            hero->levelUp();
+        }
+        currentSpireLevel++;
+
     }
-    currentSpireLevel++;
+    
 
 
 }
@@ -311,37 +323,27 @@ void SpireDriver::basicCombatEncounter() {
         etharSoul* opponent = new etharSoul();
         BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
         battle->startBattle();
-        cout << "You have received 3 gold" << endl;
-        hero->appendGold(3);
         
     }
     else if(enemySelection == 2) {
         fallenEthar* opponent = new fallenEthar();
         BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
         battle->startBattle();
-        cout << "You have received 4 gold" << endl;
-        hero->appendGold(4);
     }
     else if(enemySelection == 3) {
         KaiSon* opponent = new KaiSon();
         BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
         battle->startBattle();
-        cout << "You have received 5 gold" << endl;
-        hero->appendGold(5);
     }
     else if(enemySelection == 4) {
         Voidling* opponent = new Voidling();
         BattleDriver<Voidling>* battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
-        cout << "You have received 3 gold" << endl;
-        hero->appendGold(3);
     }
     else if(enemySelection == 5) {
         VoidWalker* opponent = new VoidWalker();
         BattleDriver<VoidWalker>* battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
-        cout << "You have received 4 gold" << endl;
-        hero->appendGold(4);
     }
 }
 
@@ -350,15 +352,11 @@ void SpireDriver::miniBossRoom() {
         Dellio* opponent = new Dellio();
         BattleDriver<Dellio>* battle = new BattleDriver<Dellio>(hero, opponent);
         battle->startBattle();
-        cout << "You have received 10 gold" << endl;
-        hero->appendGold(10);
     }
     else if(currentSpireLevel == 20) {
         Ragnar* opponent = new Ragnar();
         BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);
         battle->startBattle();
-        cout << "You have received 15 gold" << endl;
-        hero->appendGold(15);
     }
 }
 

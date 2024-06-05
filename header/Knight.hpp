@@ -1,4 +1,4 @@
-#ifndef Knight_HPP
+#ifndef KNIGHT_HPP
 #define KNIGHT_HPP
 #include "userCharacter.hpp"
 #include "enemyCharacter.hpp"
