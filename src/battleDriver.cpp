@@ -99,7 +99,7 @@ void BattleDriver<T1>::startBattle() {
             }else if(enemyCharPointer->getName() == "Void Walker"){
                 enemyVoidWalkerChoices();
             }else if(enemyCharPointer->getName() == "Fallen Ethar"){
-                enemyEtharSoulChoices();
+                enemyfallenEtharChoices();
             }else if(enemyCharPointer->getName() == "Kaison"){
                 enemyKaiSonChoices();
             }else if(enemyCharPointer->getName() == "Ragnar"){
