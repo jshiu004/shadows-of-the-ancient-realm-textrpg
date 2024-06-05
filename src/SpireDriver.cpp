@@ -87,9 +87,7 @@ void SpireDriver<T1>::Spire_Runner() {
         currentSpireLevel++;
 
     }
-    
-
-
+    cout << "CONGRATULATIONS! You have made it past Diallos and have escaped the shadow world. YOU WIN!!!";
 }
 template<typename T1>
 void SpireDriver<T1>::startSpireStages() {
@@ -113,30 +111,30 @@ vector<int> SpireDriver<T1>::printNextSpireLevelOption() {
             allRoomOptions += "Go Right: ";
         }
 
-        int randomEventChooser = (rand()%5) + 1;
+        int randomEventChooser = (rand()%6) + 1;
         if(randomEventChooser == 1) {
-            roomOption = "Meet a shop vendor ";
+            roomOption = "Meet a shop vendor \n";
             listOfRoomOptions.push_back(1);
         }
         else if(randomEventChooser == 2) {
-            roomOption = "Enter a loot room ";
+            roomOption = "Enter a loot room \n";
             listOfRoomOptions.push_back(2);
         }
         else if(randomEventChooser == 3) {
-            roomOption = "Meet an ally and learn more about the lore of the world ";
+            roomOption = "Meet an ally \n";
             listOfRoomOptions.push_back(3);
         }
-        else if(randomEventChooser == 4) {
-            roomOption = "Encounter an enemy ";
+        else if(randomEventChooser == 4 || randomEventChooser == 6) {
+            roomOption = "Encounter an enemy \n";
             listOfRoomOptions.push_back(4);
         }
         else if(randomEventChooser == 5) {
-            roomOption = "Go to a resting room ";
+            roomOption = "Go to a resting room \n";
             listOfRoomOptions.push_back(5);
         }
         allRoomOptions += roomOption;
     }
-    cout << "Please choose an option: " << allRoomOptions << endl;
+    cout << "Please choose an option: \n" << allRoomOptions << endl;
     cout << "Click 1 for left option, 2 for middle option, 3 for right option";
     return listOfRoomOptions;
 }
@@ -256,9 +254,9 @@ void SpireDriver<T1>::lootRoom() {
     }
 }
 
+static int visits = 1;
 template<typename T1>
 void SpireDriver<T1>::loreRoom() {
-    static int visits = 1;
     int leave;
     if(visits == 1) {
         cout << "Greetings. My name is Mortis. Would you like to know a little secret? No? Too bad. I'm gunna say it anyway. When I was younger, I loved this realm. It was beautiful. But ever since the Ruthless Ruined King took over, life here has sucked." << endl;
