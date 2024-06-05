@@ -191,27 +191,27 @@ void SpireDriver::basicCombatEncounter() {
     int enemySelection = (rand()*5) + 1;
     if(enemySelection == 1) {
         etharSoul* opponent = new etharSoul();
-        BattleDriver<etharSoul*> battle = new BattleDriver<etharSoul>(hero, opponent);
+        BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 2) {
         fallenEthar* opponent = new fallenEthar();
-        BattleDriver<fallenEthar*> battle = new BattleDriver<fallenEthar>(hero, opponent);
+        BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 3) {
         KaiSon* opponent = new KaiSon();
-        BattleDriver<KaiSon*> battle = new BattleDriver<KaiSon>(hero, opponent);
+        BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 4) {
         Voidling* opponent = new Voidling();
-        BattleDriver<Voidling*> battle = new BattleDriver<Voidling>(hero, opponent);
+        BattleDriver<Voidling>* battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
     }
     else if(enemySelection == 5) {
         VoidWalker* opponent = new VoidWalker();
-        BattleDriver<VoidWalker*> battle = new BattleDriver<VoidWalker>(hero, opponent);
+        BattleDriver<VoidWalker>* battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
     }
 }
@@ -219,7 +219,7 @@ void SpireDriver::basicCombatEncounter() {
 void SpireDriver::miniBossRoom() {
     if(currentSpireLevel == 20) {
         Ragnar* opponent = new Ragnar();
-        BattleDriver<Ragnar*> battle = new BattleDriver<Ragnar>(hero, opponent);
+        BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);
         battle->startBattle();
     }
 }
