@@ -2,7 +2,7 @@
 //name,health,strength,wisdom, defnese, speed, dropped gold,dropped xp
 
 fallenEthar::fallenEthar()
-    : EnemyCharacter("Fallen Ethar", "The Prisoner", 500, 5, 10, 10, 5, 25, 50 ) {}
+    : EnemyCharacter("Fallen Ethar", "The Prisoner", 50, 4, 4, 10, 3, 10, 40 ) {}
 
 void fallenEthar::lightStrike(UserCharacter& userChar){
     double damage = 0;

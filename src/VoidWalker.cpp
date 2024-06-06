@@ -1,7 +1,7 @@
 #include "../header/VoidWalker.hpp"
 
 VoidWalker::VoidWalker()
-    : EnemyCharacter("Void Walker", "Weakling", 25, 2, 7, 5, 4, 10 , 10) {}
+    : EnemyCharacter("Void Walker", "Weakling", 50, 4, 4, 2, 2, 10 , 35) {}
 
 void VoidWalker::corruption(UserCharacter& userChar) { 
     double damage = 1 + (this->getStrength() * 1.5) + (this->getWisdom() * 0.5);

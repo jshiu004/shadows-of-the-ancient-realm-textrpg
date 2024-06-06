@@ -2,7 +2,7 @@
 //name,health,strength,wisdom, defnese, speed, dropped gold,dropped xp
 
 KaiSon::KaiSon()
-    : EnemyCharacter("Kaison", "Diallos' Knight Of 1", 1500, 5, 20, 10, 25, 50 , 75 ) {}
+    : EnemyCharacter("Kaison", "Diallos' Knight Of 1", 100, 5, 20, 5, 20, 70 , 100 ) {}
 
 void KaiSon::voidSeaker(UserCharacter& userChar){
     double damage = 5 + (this->getWisdom()*1.5 - userChar.getDefense()*userChar.getLevel());
