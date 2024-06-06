@@ -1,7 +1,7 @@
 #include "../header/Voidling.hpp"
 
 Voidling::Voidling()
-    : EnemyCharacter("Voidling", "Weakling", 20, 2, 1, 1, 1, 5 , 5 ) {}
+    : EnemyCharacter("Voidling", "Weakling", 25, 3, 3, 3, 2, 5 , 15 ) {}
 
 void Voidling::voidBite(UserCharacter& userChar) { 
     double damage = 0;
