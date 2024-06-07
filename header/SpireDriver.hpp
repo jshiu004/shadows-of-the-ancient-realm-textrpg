@@ -14,12 +14,9 @@ class SpireDriver {
         SpireDriver(T1* character);
         ~SpireDriver();
         void Spire_Runner();
-        void startSpireStages();
         vector<int> printNextSpireLevelOption();
-        void startBattle();
-        void printUserStats();
         void printUserInventory();
-        void printCurrentRoom();
+        void printUserStats();
         void restingRoom();
         void lootRoom();
         void loreRoom();
@@ -27,6 +24,7 @@ class SpireDriver {
         void basicCombatEncounter();
         void miniBossRoom();
         void finalBossRoom();
+        void setSpireLevel(int level);
 };
 
 #endif

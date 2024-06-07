@@ -120,7 +120,7 @@ void UserCharacter::useItem() {
     }
     if (choice == 9){
         cout << "Exiting..." << endl;
-        cout << "----------------------------------------------------------------------------------------------------------------------------------------" << endl;
+        cout<<"-------------------------------------------------"<<endl;
     }
     else if(userItems[choice - 1] == "Health pot") {
         if(getHealth() == maxHealth) {

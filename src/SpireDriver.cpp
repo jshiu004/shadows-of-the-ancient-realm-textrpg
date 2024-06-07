@@ -29,8 +29,8 @@ SpireDriver<T1>::~SpireDriver() {
 template<typename T1>
 void SpireDriver<T1>::Spire_Runner() {
     while(currentSpireLevel < 26) {
-        cout << "----------------------------------------------------------------------------------------------------------------------------------------" << endl;
-        cout << "Level " << currentSpireLevel << endl;
+        cout<<"-------------------------------------------------"<<endl;
+        cout << "Spire Level " << currentSpireLevel << endl;
         if(currentSpireLevel == 25) {
             finalBossRoom();
         }
@@ -39,17 +39,16 @@ void SpireDriver<T1>::Spire_Runner() {
         }
         else {
             printUserStats();
-            //printUserInventory();
-            cout << "Would you like to check your inventory? y or n ";
-            char choice;
+            cout << "Would you like to check your inventory? 1 for yes or 2 for no " << endl;
+            int choice;
             cin >> choice;
-            while((choice != 'y' && choice != 'n') || cin.fail()) {
-                cout << "Invalid selection, please enter y or n" << endl;
+            while((choice != 1 && choice != 2) || cin.fail()) {
+                cout << "Invalid selection, please enter 1 for yes or 2 for no" << endl;
                 cin.clear();
                 cin.ignore();
                 cin >> choice;
             }
-            if(choice == 'y') {
+            if(choice == 1) {
                 hero->useItem();
             }
             vector<int> roomOptionsList = printNextSpireLevelOption();
@@ -80,7 +79,10 @@ void SpireDriver<T1>::Spire_Runner() {
             
         }
         if(hero->getHealth() <=0) {
-            cout << "YOU HAVE DIED!\nGAME OVER." << endl;
+            cout << "You have Died... Diallos reigns victorious against the one hero who stood a chance against him." << endl;
+            cout << "Diallos absored the Hero's soul, and with it came their power. Diallos became unstoppable and made the entire continent of Azeroth suffer his wrath." << endl;    
+            cout << "With no other hero in sight, Diallos eventually became strong enough to consume the world with his corruption and power.." << endl;
+            cout << "GAME OVER" << endl;
             break;
         }
 
@@ -92,11 +94,12 @@ void SpireDriver<T1>::Spire_Runner() {
         currentSpireLevel++;
 
     }
-    cout << "CONGRATULATIONS! You have made it past Diallos and have escaped the shadow world. YOU WIN!!!";
-}
-template<typename T1>
-void SpireDriver<T1>::startSpireStages() {
-    cout << "will code stages" << endl;
+    cout << "Congratulations! You have defeated Diallos, the Ruined King!" << endl;
+    cout << "With Diallos defeated, peace is restored to the ancient realm of Ethar." << endl;    
+    cout << "The souls of the imprisoned Etharians are freed from their torment, and the land begins to heal." << endl;
+    cout << "As the hero who vanquished the great evil, you are celebrated as a savior throughout Azeroth." << endl;
+    cout << "Your name will be remembered for generations to come as the one who brought hope and light back to the world." << endl;
+    cout << "Thank you for playing Shadows Of the Ancient Realm!" << endl;
 }
 
 template<typename T1>
@@ -139,14 +142,10 @@ vector<int> SpireDriver<T1>::printNextSpireLevelOption() {
         }
         allRoomOptions += roomOption;
     }
-    cout << "Please choose an option: \n" << allRoomOptions << endl;
-    cout << "Click 1 for left option, 2 for middle option, 3 for right option";
+    cout << "Please choose an option: \n" << "------------------------------------------------- \n" << allRoomOptions << endl;
+    cout << "Click 1 to go left, 2 to go middle, 3 to go right" << endl;
+    cout << "------------------------------------------------- \n";
     return listOfRoomOptions;
-}
-
-template<typename T1>
-void SpireDriver<T1>::startBattle() {
-    cout << "will code start battle" << endl;
 }
 
 template<typename T1>
@@ -167,11 +166,6 @@ void SpireDriver<T1>::printUserInventory() {
     cout << "---------USER INVENTORY----------" << endl;
     cout << "items: ";
     hero->printInventory();
-}
-
-template<typename T1>
-void SpireDriver<T1>::printCurrentRoom() {
-    cout << "will code current room" << endl;
 }
 
 template<typename T1>
@@ -214,20 +208,21 @@ void SpireDriver<T1>::restingRoom() {
 
 template<typename T1>
 void SpireDriver<T1>::lootRoom() {
+    cout << "------------------------------------------------- \n";
     cout << "You have entered the Loot Room and there is a loot chest in front of you" << endl;
-    cout << "Would you like to open the chest? Yes or No" << endl;
-    string userChoice;
+    cout << "Would you like to open the chest? Select 1 for Yes or 2 for No" << endl;
+    int userChoice;
     cin >> userChoice;
-    while((userChoice != "Yes" && userChoice != "No") || cin.fail()) {
-        cout << "Invalid choice, please choose Yes or No";
+    while((userChoice != 1 && userChoice != 2) || cin.fail()) {
+        cout << "Invalid choice, please choose 1 for Yes or 2 for No" << endl;
         cin.clear();
         cin.ignore();
         cin >> userChoice;
     }
-    if(userChoice == "No") {
+    if(userChoice == 2) {
         cout << "You have chosen not to open the chest you can now continue" << endl;
     } 
-    else if(userChoice == "Yes") {
+    else if(userChoice == 1) {
         srand(time(0));
         int chestOutcome = (rand() % 4) + 1;
         if(chestOutcome == 1 || chestOutcome == 2) {
@@ -251,6 +246,7 @@ void SpireDriver<T1>::lootRoom() {
                 hero->appendDefense(1.0);
                 cout << "You have received a magic potion that has increased all your stats by 5 points" << endl;
             }
+            cout << "------------------------------------------------- \n";
         }
         else if(chestOutcome == 3 || chestOutcome == 4) {
             cout << "OH NO, the chest was a trap. An enemy mimic is hiding in there and you will now have to fight it" << endl;
@@ -262,35 +258,53 @@ void SpireDriver<T1>::lootRoom() {
 static int visits = 1;
 template<typename T1>
 void SpireDriver<T1>::loreRoom() {
-    int leave;
     if(visits == 1) {
-        cout << "Greetings. My name is Mortis. Would you like to know a little secret? No? Too bad. I'm gunna say it anyway. When I was younger, I loved this realm. It was beautiful. But ever since the Ruthless Ruined King took over, life here has sucked." << endl;
-        cout << "I'm really hoping that one day, there is a hero out there. Someone who will stand up to this tyranny and unjustness and fights for the better of the Ether realm. But until that day comes, we are stuck here. Living a horrible life." << endl;
-        cout << "Anyways... I hope your day is going better! Haha.. ha.. " << endl;
+        cout << "Greetings. My name is Mortis. Would you like to know a little secret?"<<endl;
+        cout<<"No? Too bad. I'm gunna say it anyway. When I was younger,"<<endl;
+        cout<<"I loved this realm. It was beautiful. But ever since the Ruthless Ruined"<<endl;
+        cout<<"King took over, life here has sucked.I'm really hoping that one day, there is a "<<endl;
+        cout<<"hero out there. Someone who will stand up to this tyranny and unjustness and fights"<<endl;
+        cout<<"for the better of the Ether realm. But until that day comes, we are stuck here." << endl;
+        cout<<"Living a horrible life. Anyways... I hope your day is going better! Haha.. ha.. " << endl;
     }
     else if(visits == 2) {
-        cout << "Salutations. I am Engario III. In this realm, there is darkness. " << endl;
+        cout << "Hello. My name is Ptehr. I was the one who built the spire with Jshiu."<<endl;
+        cout << "Jshiu and I poured our heart and soul into this."<<endl;
+        cout << "...Sure we got it done in a day, but it was honest work."<<endl;
+        cout << "Anyways, this spire use to look a lot less evil until Diallos took over"<<endl;
     }
     else if(visits == 3) {
-        cout << "Yoooo what's up? My name's Jorgen. "  << endl;
-
+        cout << "Yoooo what's up? My name's Apaya. I use to be a librarian here."<< endl;
+        cout << "Now im just a reguar Etharian dude under the rule of Diallos."<< endl;
+        cout << "Do I enjoy it? Hell No, but it comes with its perks...At least we get hot water."<< endl;
+        cout << "Anyways I heard you were here to save us. If you do ill make sure to write you."<< endl;
+        cout << "down in the records."<< endl;
     }   
     else if(visits == 4) {
-        cout << "Hmmm... you are an interesting fella." << endl;
+        cout << "SUP SUP, I'm zwang...I use to train the army here. You look pretty" << endl;
+        cout << "strong, maybe even strong enough to defeat Diallos. Watch out though" << endl;
+        cout << "Dellio is his brother is really bulky like a tank." << endl;
+        cout << "Ragnar and KaiSon are their most loyal servants." << endl;
+        cout << "Ragnar like to hit things and get hit." << endl;
+        cout << "Kaison is a fast glass cannon." << endl;
+        cout << "Goodluck champ, you got this." << endl;
     }
     else if(visits == 5) {
-        cout << "WOAHHH." << endl;
+        cout << "WOAHHH, GET OUT IM SHOWERING." << endl;
         
     }
     else {
-        cout << "The room seems to be empty...\nExiting room..." << endl;
+        cout << "sadfasweqasdfrgwethcklvjnoiasrtioerghndfsknvasdf" << endl;
+        cout << "ocivjaoisuehrqwiohbvasiochvaisdfhbwioeqhfbosdyvs" << endl;
+        cout << "plsadcokawemfinvoiaernfoapudvhiohdfnvaiohrbfosdr" << endl;
+        cout << "hmm you can't read or understand this text" << endl;
     }
     visits++;
-
 }
 
 template<typename T1>
 void SpireDriver<T1>::vendorRoom() {
+    cout << "------------------------------------------------- \n";
 
     cout << "Welcome to my shop! My name is Pippendopolous. Here is my selection of spectacular items: " << endl;
     string items[] = {"Health pot", "Health buff", "Speed boost", "Wisdom enchancement", "Strength buff"};
@@ -298,7 +312,7 @@ void SpireDriver<T1>::vendorRoom() {
         cout << i + 1 << ". " << items[i] << " - 10 gold" << endl;
     }
     
-    cout << "Which item would you like to purchase? (6 to leave)";
+    cout << "Which item would you like to purchase? (6 to leave)" << endl;
     int choice;
     cin >> choice;
     while((choice != 1 && choice != 2 && choice != 3 && choice != 4 && choice != 5 && choice != 6) || cin.fail()) {
@@ -432,4 +446,9 @@ void SpireDriver<T1>::finalBossRoom() {
         delete opponent;
         delete battle;
     }
+}
+
+template<typename T1>
+void SpireDriver<T1>::setSpireLevel(int level) {
+    currentSpireLevel = level;
 }
