@@ -1,4 +1,3 @@
-
 #include <string>
 #include <iostream>
 using namespace std;
@@ -13,7 +12,7 @@ int main(){
 
     //after user makes character
     cout<<"-------------------------------------------------"<<endl;
-    cout<<"What is your name"<<endl;
+    cout<<"Hello adventurer what is your name?"<<endl;
     cout<<"-------------------------------------------------"<<endl;
     string userName;
     cin>>userName;
@@ -50,12 +49,30 @@ int main(){
         userChar = new UserCharacter(userName, "Mage", 100, 1, 10, 1, 1, 0 , 0);
     }
 
+    cout<<"-------------------------------------------------"<<endl;
+    cout<<"Enter 1 to play through the story then spire."<<endl;
+    cout<<"Enter 2 to skip the story and go stright to spire"<<endl;
+    cout<<"-------------------------------------------------"<<endl;
+    int gameChoice=0;
+    cin>>gameChoice;
+    while (cin.fail() || gameChoice < 1 || gameChoice > 2) {
+        cout << "Invalid input. Please enter 1 or 2" << endl;
+        cin.clear(); 
+        cin.ignore();
+        cin>>gameChoice;
+    }
 
-    // StoryDriver<UserCharacter>* story= new StoryDriver<UserCharacter>(userChar);
-    // story->startStory();
+    if(gameChoice==1){
+    StoryDriver<UserCharacter>* story= new StoryDriver<UserCharacter>(userChar);
+    story->startStory();
+    delete story;
+    }
+    cout<<"-------------------------------------------------"<<endl;
+    cout<<"You have entered the spire"<<endl;
+    SpireDriver<UserCharacter>* spire = new SpireDriver<UserCharacter>(userChar);
+    spire->Spire_Runner();
 
-    SpireDriver<UserCharacter>* start = new SpireDriver<UserCharacter>(userChar);
-    start->Spire_Runner();
+    delete spire;
 
     
     return 0;
