@@ -116,7 +116,7 @@ void UserCharacter::useItem() {
     }
     if (choice == 9){
         cout << "Exiting..." << endl;
-        cout << "----------------------------------------------------------------------------------------------------------------------------------------" << endl;
+        cout<<"-------------------------------------------------"<<endl;
     }
     else if(userItems[choice - 1] == "Health pot") {
         if(getHealth() == maxHealth) {
@@ -137,23 +137,28 @@ void UserCharacter::useItem() {
             }
             removeItem("Health pot");
         }
+        cout<<"-------------------------------------------------"<<endl;
         
     }
     else if (userItems[choice - 1] == "Health buff") {
         appendMaxHealth(10);
         removeItem("Health buff");
+        cout<<"-------------------------------------------------"<<endl;
     }
     else if (userItems[choice - 1] == "Strength buff") {
         appendStrength(1);
         removeItem("Strength buff");
+        cout<<"-------------------------------------------------"<<endl;
     }
     else if (userItems[choice - 1] == "Wisdom enhancement") {
         appendMaxHealth(1);
         removeItem("Wisdom enchancement");
+        cout<<"-------------------------------------------------"<<endl;
     }
     else if (userItems[choice - 1] == "Speed boost") {
         appendStrength(1);
         removeItem("Speed boost");
+        cout<<"-------------------------------------------------"<<endl;
     }
     
 

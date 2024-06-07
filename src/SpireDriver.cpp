@@ -29,7 +29,7 @@ SpireDriver<T1>::~SpireDriver() {
 template<typename T1>
 void SpireDriver<T1>::Spire_Runner() {
     while(currentSpireLevel < 26) {
-        cout << "----------------------------------------------------------------------------------------------------------------------------------------" << endl;
+        cout<<"-------------------------------------------------"<<endl;
         cout << "Level " << currentSpireLevel << endl;
         if(currentSpireLevel == 25) {
             finalBossRoom();
@@ -40,16 +40,16 @@ void SpireDriver<T1>::Spire_Runner() {
         else {
             printUserStats();
             //printUserInventory();
-            cout << "Would you like to check your inventory? y or n ";
-            char choice;
+            cout << "Would you like to check your inventory? 1 for yes or 2 for no ";
+            int choice;
             cin >> choice;
-            while((choice != 'y' && choice != 'n') || cin.fail()) {
-                cout << "Invalid selection, please enter y or n" << endl;
+            while((choice != 1 && choice != 2) || cin.fail()) {
+                cout << "Invalid selection, please enter 1 for yes or 2 for no" << endl;
                 cin.clear();
                 cin.ignore();
                 cin >> choice;
             }
-            if(choice == 'y') {
+            if(choice == 1) {
                 hero->useItem();
             }
             vector<int> roomOptionsList = printNextSpireLevelOption();
@@ -139,8 +139,9 @@ vector<int> SpireDriver<T1>::printNextSpireLevelOption() {
         }
         allRoomOptions += roomOption;
     }
-    cout << "Please choose an option: \n" << allRoomOptions << endl;
-    cout << "Click 1 for left option, 2 for middle option, 3 for right option";
+    cout << "Please choose an option: \n" << "------------------------------------------------- \n" << allRoomOptions << endl;
+    cout << "Click 1 for left option, 2 for middle option, 3 for right option" << endl;
+    cout << "------------------------------------------------- \n";
     return listOfRoomOptions;
 }
 
@@ -215,19 +216,19 @@ void SpireDriver<T1>::restingRoom() {
 template<typename T1>
 void SpireDriver<T1>::lootRoom() {
     cout << "You have entered the Loot Room and there is a loot chest in front of you" << endl;
-    cout << "Would you like to open the chest? Yes or No" << endl;
-    string userChoice;
+    cout << "Would you like to open the chest? Select 1 for Yes or 2 for No" << endl;
+    int userChoice;
     cin >> userChoice;
-    while((userChoice != "Yes" && userChoice != "No") || cin.fail()) {
-        cout << "Invalid choice, please choose Yes or No";
+    while((userChoice != 1 && userChoice != 2) || cin.fail()) {
+        cout << "Invalid choice, please choose 1 for Yes or 2 for No";
         cin.clear();
         cin.ignore();
         cin >> userChoice;
     }
-    if(userChoice == "No") {
+    if(userChoice == 2) {
         cout << "You have chosen not to open the chest you can now continue" << endl;
     } 
-    else if(userChoice == "Yes") {
+    else if(userChoice == 1) {
         srand(time(0));
         int chestOutcome = (rand() % 4) + 1;
         if(chestOutcome == 1 || chestOutcome == 2) {
@@ -251,6 +252,7 @@ void SpireDriver<T1>::lootRoom() {
                 hero->appendDefense(1.0);
                 cout << "You have received a magic potion that has increased all your stats by 5 points" << endl;
             }
+            cout << "------------------------------------------------- \n";
         }
         else if(chestOutcome == 3 || chestOutcome == 4) {
             cout << "OH NO, the chest was a trap. An enemy mimic is hiding in there and you will now have to fight it" << endl;
