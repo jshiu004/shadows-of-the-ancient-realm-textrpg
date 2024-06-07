@@ -153,7 +153,7 @@ void UserCharacter::useItem() {
     }
     else if (userItems[choice - 1] == "Wisdom enhancement") {
         appendMaxHealth(1);
-        removeItem("Wisdom enchancement");
+        removeItem("Wisdom enhancement");
     }
     else if (userItems[choice - 1] == "Speed boost") {
         appendStrength(1);
