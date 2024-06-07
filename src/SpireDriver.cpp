@@ -258,31 +258,48 @@ void SpireDriver<T1>::lootRoom() {
 static int visits = 1;
 template<typename T1>
 void SpireDriver<T1>::loreRoom() {
-    cout << "------------------------------------------------- \n";
     if(visits == 1) {
-        cout << "Greetings. My name is Mortis. Would you like to know a little secret? No? Too bad. I'm gunna say it anyway. When I was younger, I loved this realm. It was beautiful. But ever since the Ruthless Ruined King took over, life here has sucked." << endl;
-        cout << "I'm really hoping that one day, there is a hero out there. Someone who will stand up to this tyranny and unjustness and fights for the better of the Ether realm. But until that day comes, we are stuck here. Living a horrible life." << endl;
-        cout << "Anyways... I hope your day is going better! Haha.. ha.. " << endl;
+        cout << "Greetings. My name is Mortis. Would you like to know a little secret?"<<endl;
+        cout<<"No? Too bad. I'm gunna say it anyway. When I was younger,"<<endl;
+        cout<<"I loved this realm. It was beautiful. But ever since the Ruthless Ruined"<<endl;
+        cout<<"King took over, life here has sucked.I'm really hoping that one day, there is a "<<endl;
+        cout<<"hero out there. Someone who will stand up to this tyranny and unjustness and fights"<<endl;
+        cout<<"for the better of the Ether realm. But until that day comes, we are stuck here." << endl;
+        cout<<"Living a horrible life. Anyways... I hope your day is going better! Haha.. ha.. " << endl;
     }
     else if(visits == 2) {
-        cout << "Salutations. I am Engario III. In this realm, there is darkness. " << endl;
+        cout << "Hello. My name is Ptehr. I was the one who built the spire with Jshiu."<<endl;
+        cout << "Jshiu and I poured our heart and soul into this."<<endl;
+        cout << "...Sure we got it done in a day, but it was honest work."<<endl;
+        cout << "Anyways, this spire use to look a lot less evil until Diallos took over"<<endl;
     }
     else if(visits == 3) {
-        cout << "Yoooo what's up? My name's Jorgen. "  << endl;
-
+        cout << "Yoooo what's up? My name's Apaya. I use to be a librarian here."<< endl;
+        cout << "Now im just a reguar Etharian dude under the rule of Diallos."<< endl;
+        cout << "Do I enjoy it? Hell No, but it comes with its perks...At least we get hot water."<< endl;
+        cout << "Anyways I heard you were here to save us. If you do ill make sure to write you."<< endl;
+        cout << "down in the records."<< endl;
     }   
     else if(visits == 4) {
-        cout << "Hmmm... you are an interesting fella." << endl;
+        cout << "SUP SUP, I'm zwang...I use to train the army here. You look pretty" << endl;
+        cout << "strong, maybe even strong enough to defeat Diallos. Watch out though" << endl;
+        cout << "Dellio is his brother is really bulky like a tank." << endl;
+        cout << "Ragnar and KaiSon are their most loyal servants." << endl;
+        cout << "Ragnar like to hit things and get hit." << endl;
+        cout << "Kaison is a fast glass cannon." << endl;
+        cout << "Goodluck champ, you got this." << endl;
     }
     else if(visits == 5) {
-        cout << "WOAHHH." << endl;
+        cout << "WOAHHH, GET OUT IM SHOWERING." << endl;
         
     }
     else {
-        cout << "The room seems to be empty...\nExiting room..." << endl;
+        cout << "sadfasweqasdfrgwethcklvjnoiasrtioerghndfsknvasdf" << endl;
+        cout << "ocivjaoisuehrqwiohbvasiochvaisdfhbwioeqhfbosdyvs" << endl;
+        cout << "plsadcokawemfinvoiaernfoapudvhiohdfnvaiohrbfosdr" << endl;
+        cout << "hmm you can't read or understand this text" << endl;
     }
     visits++;
-
 }
 
 template<typename T1>
