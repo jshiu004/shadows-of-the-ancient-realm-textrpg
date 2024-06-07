@@ -28,17 +28,20 @@ TEST(spireTests, basicCombatTest) {
 }
 
 TEST(spireTests, miniBossCombatTest) {
-    UserCharacter* hero = new UserCharacter("player", "Knight", 100, 6, 1, 6, 1, 100, 0);
+    UserCharacter* hero = new UserCharacter("player", "Knight", 100, 124, 1, 6, 1, 100, 0);
     SpireDriver<UserCharacter>* start = new SpireDriver<UserCharacter>(hero);
     start->setSpireLevel(10);
     start->printUserStats();
     start->miniBossRoom();
     start->printUserStats();
-    EXPECT_TRUE(hero->getHealth() < 100);
+    int health = hero->getHealth();
+    delete hero;
+    EXPECT_TRUE(health < 100);
+
 }
 
 TEST(spireTests, BossCombatTest) {
-    UserCharacter* hero = new UserCharacter("player", "Knight", 100, 6, 1, 6, 1, 100, 0);
+    UserCharacter* hero = new UserCharacter("player", "Knight", 100, 190, 1, 6, 1, 100, 0);
     SpireDriver<UserCharacter>* start = new SpireDriver<UserCharacter>(hero);
     start->setSpireLevel(25);
     start->printUserStats();
@@ -214,3 +217,38 @@ TEST(CharacterTests, appendDefenseTest) {
     EXPECT_DOUBLE_EQ(hero->getDefense(), 20);
 }
 
+TEST(BattleDriverTests, RogueTester) {
+    UserCharacter* hero = new UserCharacter("userName", "Rogue", 100, 20, 1, 1, 6, 0, 0);
+    etharSoul* opponent = new etharSoul();
+    BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
+    battle->startBattle();
+    delete opponent;
+    EXPECT_TRUE(hero->getHealth() < 100);
+}
+
+TEST(BattleDriverTests, MageTester) {
+    UserCharacter* hero = new UserCharacter("userName", "Mage", 100, 90, 10, 1, 1, 0 , 0);
+    KaiSon* opponent = new KaiSon();
+    BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
+    battle->startBattle();
+    delete opponent;
+    EXPECT_TRUE(hero->getHealth() < 100);
+}
+
+TEST(BattleDriverTests, ArcherTester) {
+    UserCharacter* hero = new UserCharacter("userName", "Archer", 100, 170, 2, 1, 5, 0 , 0);
+    Dellio* opponent = new Dellio();
+    BattleDriver<Dellio>* battle = new BattleDriver<Dellio>(hero, opponent);
+    battle->startBattle();
+    delete opponent;
+    EXPECT_TRUE(hero->getHealth() < 100);
+}
+
+TEST(BattleDriverTests, fallenEtharTester) {
+    UserCharacter* hero = new UserCharacter("userName", "Archer", 100, 40, 2, 1, 5, 0 , 0);
+    fallenEthar* opponent = new fallenEthar();
+    BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
+    battle->startBattle();
+    delete opponent;
+    EXPECT_TRUE(hero->getHealth() < 100);
+}
