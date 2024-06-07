@@ -30,6 +30,7 @@ TEST(spireTests, basicCombatTest) {
 TEST(spireTests, miniBossCombatTest) {
     UserCharacter* hero = new UserCharacter("player", "Knight", 100, 6, 1, 6, 1, 100, 0);
     SpireDriver<UserCharacter>* start = new SpireDriver<UserCharacter>(hero);
+    start->setSpireLevel(10);
     start->printUserStats();
     start->miniBossRoom();
     start->printUserStats();
@@ -39,6 +40,7 @@ TEST(spireTests, miniBossCombatTest) {
 TEST(spireTests, BossCombatTest) {
     UserCharacter* hero = new UserCharacter("player", "Knight", 100, 6, 1, 6, 1, 100, 0);
     SpireDriver<UserCharacter>* start = new SpireDriver<UserCharacter>(hero);
+    start->setSpireLevel(25);
     start->printUserStats();
     start->finalBossRoom();
     start->printUserStats();
