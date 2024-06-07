@@ -4,9 +4,7 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/lib")
 add_subdirectory(googletest)
 
 ADD_EXECUTABLE(runAllTests
-  spireTest.cpp
-  characterTest.cpp
-  enemyCharTest.cpp
+  test.cpp
 )
 
 
