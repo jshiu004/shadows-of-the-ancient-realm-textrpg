@@ -10,9 +10,9 @@ etharSoul::~etharSoul(){
 
 }
 
-void etharSoul::Agony(UserCharacter& userChar){
-    double damage = 3;
-    if(damage > 0){
-        userChar.appendCurrentHealth((damage * -1));
-    }
-}
+// void etharSoul::Agony(UserCharacter& userChar){
+//     double damage = 3;
+//     if(damage > 0){
+//         userChar.appendCurrentHealth((damage * -1));
+//     }
+// }

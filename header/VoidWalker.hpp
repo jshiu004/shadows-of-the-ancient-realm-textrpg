@@ -7,8 +7,8 @@ class VoidWalker : public EnemyCharacter {
     public:
         VoidWalker();
         ~VoidWalker();
-        void corruption(UserCharacter& userChar);
-        void energyDrain(UserCharacter& userChar);
+        // void corruption(UserCharacter& userChar);
+        // void energyDrain(UserCharacter& userChar);
         
         
 
