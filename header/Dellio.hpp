@@ -6,6 +6,7 @@
 class Dellio : public EnemyCharacter {
     public:
         Dellio();
+        ~Dellio();
         void netherBlade(UserCharacter& userChar);
         void inferno(UserCharacter& userChar);
         void rainOfFire(UserCharacter& userChar);

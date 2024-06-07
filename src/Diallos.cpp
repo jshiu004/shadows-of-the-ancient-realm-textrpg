@@ -4,6 +4,12 @@
 Diallos::Diallos()
     : EnemyCharacter("Diallos", "Ruined King", 200, 20, 20, 20, 20, 100 , 100 ) {}
 
+Diallos::~Diallos(){
+
+    // Nothing to clean up, so the destructor is empty
+
+}
+
 void Diallos::Hellfire(UserCharacter& userChar){
     double damage = 5 + (this->getStrength()*1.5 - userChar.getDefense()*userChar.getLevel());
     if(damage > 0){

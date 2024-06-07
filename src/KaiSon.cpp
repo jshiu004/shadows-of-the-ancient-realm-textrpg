@@ -3,7 +3,12 @@
 
 KaiSon::KaiSon()
     : EnemyCharacter("Kaison", "Diallos' Knight Of 1", 100, 5, 20, 5, 20, 70 , 100 ) {}
+    
+KaiSon::~KaiSon(){
 
+// Nothing to clean up, so the destructor is empty
+
+}
 void KaiSon::voidSeaker(UserCharacter& userChar){
     double damage = 5 + (this->getWisdom()*1.5 - userChar.getDefense()*userChar.getLevel());
     if(damage > 0){

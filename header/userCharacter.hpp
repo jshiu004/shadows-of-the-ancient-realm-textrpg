@@ -14,6 +14,7 @@ class UserCharacter : public Character {
 
     public:
         UserCharacter(const string& name, const string& className, double health, double strength, double widsom, double defense, double speed, int gold, int xp);
+        ~UserCharacter();
         void appendXP(const int& xp);
         void levelUp();
         void appendGold(const int& gold);

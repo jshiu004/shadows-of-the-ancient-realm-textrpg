@@ -3,7 +3,10 @@
 
 fallenEthar::fallenEthar()
     : EnemyCharacter("Fallen Ethar", "The Prisoner", 50, 4, 4, 10, 3, 10, 40 ) {}
-
+    
+fallenEthar::~fallenEthar(){
+    // Nothing to clean up, so the destructor is empty
+}
 void fallenEthar::lightStrike(UserCharacter& userChar){
     double damage = 0;
     damage = userChar.getStrength()-5;

@@ -15,8 +15,6 @@
 // #include "../src/VoidWalker.cpp"
 #include "../header/battleDriver.hpp"
 
-
-
 template <typename T1>
 void BattleDriver<T1>::startBattle() {
 

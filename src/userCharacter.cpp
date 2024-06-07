@@ -7,6 +7,10 @@ UserCharacter::UserCharacter(const string& name, const string& className, double
     }
 }
 
+UserCharacter::~UserCharacter() {
+    // Nothing specific to clean up or allocated in memory
+}
+
 void UserCharacter::appendXP(const int& xp){
     currentXp += xp;
 }

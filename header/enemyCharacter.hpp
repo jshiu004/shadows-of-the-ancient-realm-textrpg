@@ -8,6 +8,7 @@ class EnemyCharacter: public Character {
         string enemyRank;
     public:
         EnemyCharacter(const string& name, const string& enemyRank, double health, double strength, double wisdom, double defense, double speed, int droppedGold, int droppedXp);
+        ~EnemyCharacter();
         int getDroppedXp();
         int getDroppedGold();
         void appendDroppedXp(const int& xp);

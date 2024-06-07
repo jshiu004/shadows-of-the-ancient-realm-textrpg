@@ -3,6 +3,10 @@
 Ragnar::Ragnar()
     : EnemyCharacter("Ragnar", "Unruly Brother's Right Hand", 125, 15, 5, 12, 5, 50 , 70) {}
 
+Ragnar::~Ragnar() {
+    // Nothing to clean up, so the destructor is empty
+}
+
 void Ragnar::overheat(UserCharacter& userChar) { 
     double damage = 2.5 + (this->getStrength() * 1.5) - userChar.getDefense();
     if(damage > 0){

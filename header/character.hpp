@@ -10,6 +10,7 @@ class Character {
 
     public:
         Character(const string& name, double health, double strength, double wisdom, double defense, double speed);
+        ~Character();
         void appendCurrentHealth(const double& health);
         //void appendMaxHealth(const double& health);
         void appendStrength(const double& strength);
