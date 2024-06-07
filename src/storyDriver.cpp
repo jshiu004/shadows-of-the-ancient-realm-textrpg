@@ -55,6 +55,7 @@ int StoryDriver<T1>::getResponse() {
     while (cin.fail() or this->userResponse < 1 or this->userResponse > 2) {
                     cout << "Invalid input. Please enter 1 or 2" << endl;
                     cin.clear(); 
+                    cin.ignore();
                     cin>>this->userResponse;
             }
     return this->userResponse;
@@ -67,6 +68,7 @@ int StoryDriver<T1>::continueStory() {
     while (cin.fail() or this->userResponse < 1 or this->userResponse > 1) {
                     cout << "Invalid input. Please enter 1:" << endl;
                     cin.clear(); 
+                    cin.ignore();
                     cin>>this->userResponse;
             }
     return this->userResponse;
