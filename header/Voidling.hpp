@@ -7,7 +7,7 @@ class Voidling : public EnemyCharacter {
     public:
         Voidling();
         ~Voidling();
-        void voidBite(UserCharacter& userChar);
+        // void voidBite(UserCharacter& userChar);
         
         
 
