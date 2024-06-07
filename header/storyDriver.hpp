@@ -15,6 +15,7 @@ class StoryDriver {
         T1* userCharPointer;
     public:
         StoryDriver(T1* userChar) : currChapter(1), userResponse(0), characterType(userChar->getClassName()), userCharPointer(userChar) {}
+        ~StoryDriver(){}
         void startStory();
         void printBorder();
         int continueStory();

@@ -215,6 +215,9 @@ void StoryDriver<T1>::CaveBattle(){
     BattleDriver<Voidling>* tempBattle1 = new BattleDriver<Voidling>(userCharPointer,tempEnemyVoidling);
     tempBattle1->startBattle();
 
+    delete tempEnemyVoidling;
+    delete tempBattle1;
+
     // etharSoul* tempEthar = new etharSoul();
     // BattleDriver<etharSoul>* tempBattle2 = new BattleDriver<etharSoul>(userCharPointer,tempEthar);
     // tempBattle2->startBattle();

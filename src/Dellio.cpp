@@ -1,7 +1,11 @@
 #include "../header/Dellio.hpp"
 
 Dellio::Dellio()
-    : EnemyCharacter("Dellio", "Unruly Brother", 2100, 15, 5, 20, 10, 50 , 50 ) {}
+    : EnemyCharacter("Dellio", "Unruly Brother", 175, 5, 10, 25, 15, 100 , 100 ) {}
+
+Dellio::~Dellio(){
+    // Nothing to clean up, so the destructor is empty
+}
 
 void Dellio::netherBlade(UserCharacter& userChar) { 
     double damage = 0;

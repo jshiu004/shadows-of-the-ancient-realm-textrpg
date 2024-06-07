@@ -2,7 +2,13 @@
 //name,health,strength,wisdom, defnese, speed, dropped gold,dropped xp
 
 Diallos::Diallos()
-    : EnemyCharacter("Diallos", "Ruined King", 4200, 25, 20, 15, 10, 100 , 100 ) {}
+    : EnemyCharacter("Diallos", "Ruined King", 200, 20, 20, 20, 20, 100 , 100 ) {}
+
+Diallos::~Diallos(){
+
+    // Nothing to clean up, so the destructor is empty
+
+}
 
 void Diallos::Hellfire(UserCharacter& userChar){
     double damage = 5 + (this->getStrength()*1.5 - userChar.getDefense()*userChar.getLevel());

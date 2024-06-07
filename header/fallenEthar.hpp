@@ -6,6 +6,7 @@
 class fallenEthar: public EnemyCharacter{
     public:
         fallenEthar();
+        ~fallenEthar();
         void lightStrike(UserCharacter& userChar);
         void darkStrike(UserCharacter& userChar);
         

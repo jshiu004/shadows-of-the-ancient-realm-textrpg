@@ -6,6 +6,7 @@
 class etharSoul: public EnemyCharacter{
     public:
         etharSoul();
+        ~etharSoul();
         void Agony(UserCharacter& userChar);
         
 };

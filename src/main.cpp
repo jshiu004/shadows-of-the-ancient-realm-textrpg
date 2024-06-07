@@ -50,8 +50,9 @@ int main(){
         userChar = new UserCharacter(userName, "Mage", 100, 1, 10, 1, 1, 0 , 0);
     }
 
-    // StoryDriver<UserCharacter>* story= new StoryDriver<UserCharacter>(userChar);
-    // story->startStory();
+
+    StoryDriver<UserCharacter>* story= new StoryDriver<UserCharacter>(userChar);
+    story->startStory();
 
     SpireDriver<UserCharacter>* start = new SpireDriver<UserCharacter>(userChar);
     start->Spire_Runner();

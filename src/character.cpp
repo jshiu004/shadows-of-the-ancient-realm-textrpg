@@ -9,6 +9,10 @@ Character::Character(const string& name, double health, double strength, double 
     this->speed = speed;
 }
 
+Character::~Character() {
+    // Nothing to clean up, so the destructor is empty
+}
+
 void Character::appendCurrentHealth(const double& health){
     currentHealth += health;
 }

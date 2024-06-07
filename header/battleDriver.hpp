@@ -30,6 +30,7 @@ class BattleDriver {
         int damage;
     public:
         BattleDriver(UserCharacter* UserChar , T1* EnemyChar) : userCharPointer(UserChar), enemyCharPointer(EnemyChar),userMoveSelection(0),enemyMoveSelection(0),damage(0) {}
+        ~BattleDriver(){}
         void startBattle();
         void outputFighters();
         void outputFighterHealth();

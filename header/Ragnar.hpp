@@ -6,6 +6,7 @@
 class Ragnar : public EnemyCharacter {
     public:
         Ragnar();
+        ~Ragnar();
         void overheat(UserCharacter& userChar);
         void pyroclasm(UserCharacter& userChar);
         void flamethrower(UserCharacter& userChar);

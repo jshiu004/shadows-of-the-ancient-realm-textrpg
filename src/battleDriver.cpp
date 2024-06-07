@@ -14,8 +14,7 @@
 // #include "../src/Voidling.cpp"
 // #include "../src/VoidWalker.cpp"
 #include "../header/battleDriver.hpp"
-
-
+#include <iostream>
 
 template <typename T1>
 void BattleDriver<T1>::startBattle() {
@@ -99,7 +98,7 @@ void BattleDriver<T1>::startBattle() {
             }else if(enemyCharPointer->getName() == "Void Walker"){
                 enemyVoidWalkerChoices();
             }else if(enemyCharPointer->getName() == "Fallen Ethar"){
-                enemyEtharSoulChoices();
+                enemyFallenEtharChoices();
             }else if(enemyCharPointer->getName() == "Kaison"){
                 enemyKaiSonChoices();
             }else if(enemyCharPointer->getName() == "Ragnar"){
@@ -486,7 +485,7 @@ void BattleDriver<T1>::enemyFallenEtharChoices() {
 template <typename T1>
 void BattleDriver<T1>::enemyKaiSonChoices() {
     if(enemyMoveSelection==1){
-        damage = 5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
+        damage = 5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getDefense()-3);
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"KaiSon's void seaker hits you for "<<damage<<" damage."<<endl;
@@ -498,7 +497,7 @@ void BattleDriver<T1>::enemyKaiSonChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else if(enemyMoveSelection==2){
-        damage =  5 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
+        damage =  5 + (enemyCharPointer->getWisdom() - userCharPointer->getWisdom()-3);
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"KaiSon's void rain hits you for "<<damage<<" damage."<<endl;
@@ -539,7 +538,7 @@ void BattleDriver<T1>::enemyKaiSonChoices() {
 template <typename T1>
 void BattleDriver<T1>::enemyRagnarChoices() {
     if(enemyMoveSelection==1){
-        damage = 2.5 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
+        damage = 2.5 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense();
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Ragnar overheats dealing "<<damage<<" damage."<<endl;
@@ -551,7 +550,7 @@ void BattleDriver<T1>::enemyRagnarChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else if(enemyMoveSelection==2){
-        damage = 3.0 + (enemyCharPointer->getStrength() * 1.5) - userCharPointer->getDefense() * userCharPointer->getLevel();
+        damage = 3.0 + (enemyCharPointer->getWisdom() * 1.5) - userCharPointer->getDefense() ;
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Ragnar's casts pyroclasm dealing "<<damage<<" damage."<<endl;
@@ -563,7 +562,7 @@ void BattleDriver<T1>::enemyRagnarChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else if(enemyMoveSelection==3){
-        damage = (1.0 + (enemyCharPointer->getStrength() * 0.5) - userCharPointer->getDefense())*3;
+        damage = (1.0 + (enemyCharPointer->getStrength() * 0.5) - userCharPointer->getDefense())*2;
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Ragnar uses flamethrower dealing "<<damage<<" damage."<<endl;
@@ -575,7 +574,7 @@ void BattleDriver<T1>::enemyRagnarChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else{
-        damage = 5.0 + (enemyCharPointer->getStrength() * 3.0) - userCharPointer->getDefense()-userCharPointer->getLevel();
+        damage = 5.0 + (enemyCharPointer->getStrength() * 3.0) - userCharPointer->getDefense()*1.5;
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Ragnar fire slams you dealing "<<damage<<" damage."<<endl;
@@ -608,7 +607,7 @@ void BattleDriver<T1>::enemyDellioChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else if(enemyMoveSelection==2){
-        damage = 3+ (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense() - userCharPointer->getLevel());
+        damage = 3+ (enemyCharPointer->getStrength()*2 - userCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Dellio's inferno burns you for "<<damage<<" damage."<<endl;
@@ -632,7 +631,7 @@ void BattleDriver<T1>::enemyDellioChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else{
-        damage = 5.0 + ((enemyCharPointer->getStrength()-userCharPointer->getStrength()) * 3.0);
+        damage = (7.0 + ((enemyCharPointer->getStrength()-userCharPointer->getStrength())) * 2.0);
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Dellio casts blazing death dealing "<<damage<<" damage."<<endl;
@@ -653,7 +652,7 @@ void BattleDriver<T1>::enemyDellioChoices() {
 template <typename T1>
 void BattleDriver<T1>::enemyDiallosChoices() {
     if(enemyMoveSelection==1){
-        damage = 5 + (enemyCharPointer->getStrength()*1.5 - userCharPointer->getDefense()*userCharPointer->getLevel());
+        damage = 5 + (enemyCharPointer->getStrength() - userCharPointer->getDefense());
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Diallos' hellfire burns you for "<<damage<<" damage."<<endl;
@@ -665,7 +664,7 @@ void BattleDriver<T1>::enemyDiallosChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else if(enemyMoveSelection==2){
-        damage =  10 + (enemyCharPointer->getWisdom()*1.5 - userCharPointer->getWisdom()*userCharPointer->getLevel());
+        damage =  10 + enemyCharPointer->getWisdom() - userCharPointer->getWisdom();
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Diallos' null sphere hit you for "<<damage<<" damage."<<endl;
@@ -677,7 +676,7 @@ void BattleDriver<T1>::enemyDiallosChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else if(enemyMoveSelection==3){
-        damage = 15;
+        damage = 10;
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Diallos' cast black death dealing "<<damage<<" damage."<<endl;
@@ -689,7 +688,7 @@ void BattleDriver<T1>::enemyDiallosChoices() {
             cout<<"-------------------------------------------------"<<endl;
         }
     }else{
-        damage = 30 - userCharPointer->getSpeed()*userCharPointer->getLevel();
+        damage = 15 - userCharPointer->getSpeed();
         if(damage > 0){
             cout<<"-------------------------------------------------"<<endl;
             cout<<"Diallos' rift walks dealing "<<damage<<" damage."<<endl;
