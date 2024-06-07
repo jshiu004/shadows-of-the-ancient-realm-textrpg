@@ -162,4 +162,4 @@ In order to run the game and to start playing, you must run:
 > 
 > make
 > 
-> ./bin/runGame
+> ./bin/main
