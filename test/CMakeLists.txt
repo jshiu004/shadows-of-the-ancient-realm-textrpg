@@ -5,7 +5,11 @@ add_subdirectory(googletest)
 
 ADD_EXECUTABLE(runAllTests
   spireTest.cpp
+  characterTest.cpp
+  enemyCharTest.cpp
 )
+
+
 
 target_link_libraries(runAllTests gmock gtest gtest_main)
 target_link_libraries(runAllTests simpleLibrary)
