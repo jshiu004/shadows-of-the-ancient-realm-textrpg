@@ -12,6 +12,7 @@ class SpireDriver {
         T1* hero;
     public:
         SpireDriver(T1* character);
+        ~SpireDriver();
         void Spire_Runner();
         void startSpireStages();
         vector<int> printNextSpireLevelOption();

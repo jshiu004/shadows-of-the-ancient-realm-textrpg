@@ -21,6 +21,11 @@
 template <typename T1>
 SpireDriver<T1>::SpireDriver(T1* character): currentSpireLevel(1), hero(character) {}
 
+template <typename T1>
+SpireDriver<T1>::~SpireDriver() {
+    delete hero;
+}
+
 template<typename T1>
 void SpireDriver<T1>::Spire_Runner() {
     while(currentSpireLevel < 26) {
@@ -368,24 +373,28 @@ void SpireDriver<T1>::basicCombatEncounter() {
         BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
     else if(enemySelection == 2) {
         fallenEthar* opponent = new fallenEthar();
         BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
     else if(enemySelection == 3) {
         VoidWalker* opponent = new VoidWalker();
         BattleDriver<VoidWalker>* battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
     else if(enemySelection == 4) {
         Voidling* opponent = new Voidling();
         BattleDriver<Voidling>* battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
 }
 
@@ -396,18 +405,21 @@ void SpireDriver<T1>::miniBossRoom() {
         BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
     else if(currentSpireLevel == 15) {
         KaiSon* opponent = new KaiSon();
         BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
     else if(currentSpireLevel == 20) {
         Dellio* opponent = new Dellio();
         BattleDriver<Dellio>* battle = new BattleDriver<Dellio>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
 }
 
@@ -418,5 +430,6 @@ void SpireDriver<T1>::finalBossRoom() {
         BattleDriver<Diallos>* battle = new BattleDriver<Diallos>(hero, opponent);
         battle->startBattle();
         delete opponent;
+        delete battle;
     }
 }
