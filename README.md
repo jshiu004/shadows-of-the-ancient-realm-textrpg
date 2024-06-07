@@ -137,12 +137,17 @@ This is shown when the you die in battle and you lose the game
  ## Screenshots
  > Screenshots of the input/output after running the game:
 >![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/eee5a1e4-37ff-4152-82e6-818e6ef71924)
-> ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/1c6dfb41-c1e4-47a8-a4a7-b3e7cbb9b9e8)
+> 
+> ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/1c6dfb41-c1e4-47a8-a4a7-b3e7cbb9b9e8)> 
 > ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/38babbff-88c0-4e5c-8a87-1ef9d7333c43)
-> ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/d4b66cb5-b890-45c3-b2d9-3255f2f21190)
+> 
+> ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/d4b66cb5-b890-45c3-b2d9-3255f2f21190)> 
 > ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/47b5fb1d-c01c-4ae4-897a-1e8bff954c5d)
+> 
 > ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/e6cb889c-0775-4dc3-ac12-2fe1b02687b9)
+> 
 > ![image](https://github.com/cs100/final-project-ptehr002-jshiu004-apaya014-zwang577/assets/165939569/51e220ae-c6fd-43f1-aa29-0408de193a78)
+> 
 
 
 
