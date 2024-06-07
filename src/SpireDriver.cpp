@@ -21,6 +21,11 @@
 template <typename T1>
 SpireDriver<T1>::SpireDriver(T1* character): currentSpireLevel(1), hero(character) {}
 
+template <typename T1>
+SpireDriver<T1>::~SpireDriver() {
+    delete hero;
+}
+
 template<typename T1>
 void SpireDriver<T1>::Spire_Runner() {
     while(currentSpireLevel < 26) {
@@ -87,9 +92,7 @@ void SpireDriver<T1>::Spire_Runner() {
         currentSpireLevel++;
 
     }
-    
-
-
+    cout << "CONGRATULATIONS! You have made it past Diallos and have escaped the shadow world. YOU WIN!!!";
 }
 template<typename T1>
 void SpireDriver<T1>::startSpireStages() {
@@ -113,30 +116,30 @@ vector<int> SpireDriver<T1>::printNextSpireLevelOption() {
             allRoomOptions += "Go Right: ";
         }
 
-        int randomEventChooser = (rand()%5) + 1;
+        int randomEventChooser = (rand()%6) + 1;
         if(randomEventChooser == 1) {
-            roomOption = "Meet a shop vendor ";
+            roomOption = "Meet a shop vendor \n";
             listOfRoomOptions.push_back(1);
         }
         else if(randomEventChooser == 2) {
-            roomOption = "Enter a loot room ";
+            roomOption = "Enter a loot room \n";
             listOfRoomOptions.push_back(2);
         }
         else if(randomEventChooser == 3) {
-            roomOption = "Meet an ally and learn more about the lore of the world ";
+            roomOption = "Meet an ally \n";
             listOfRoomOptions.push_back(3);
         }
-        else if(randomEventChooser == 4) {
-            roomOption = "Encounter an enemy ";
+        else if(randomEventChooser == 4 || randomEventChooser == 6) {
+            roomOption = "Encounter an enemy \n";
             listOfRoomOptions.push_back(4);
         }
         else if(randomEventChooser == 5) {
-            roomOption = "Go to a resting room ";
+            roomOption = "Go to a resting room \n";
             listOfRoomOptions.push_back(5);
         }
         allRoomOptions += roomOption;
     }
-    cout << "Please choose an option: " << allRoomOptions << endl;
+    cout << "Please choose an option: \n" << allRoomOptions << endl;
     cout << "Click 1 for left option, 2 for middle option, 3 for right option";
     return listOfRoomOptions;
 }
@@ -256,9 +259,9 @@ void SpireDriver<T1>::lootRoom() {
     }
 }
 
+static int visits = 1;
 template<typename T1>
 void SpireDriver<T1>::loreRoom() {
-    static int visits = 1;
     int leave;
     if(visits == 1) {
         cout << "Greetings. My name is Mortis. Would you like to know a little secret? No? Too bad. I'm gunna say it anyway. When I was younger, I loved this realm. It was beautiful. But ever since the Ruthless Ruined King took over, life here has sucked." << endl;
@@ -369,22 +372,29 @@ void SpireDriver<T1>::basicCombatEncounter() {
         etharSoul* opponent = new etharSoul();
         BattleDriver<etharSoul>* battle = new BattleDriver<etharSoul>(hero, opponent);
         battle->startBattle();
-        
+        delete opponent;
+        delete battle;
     }
     else if(enemySelection == 2) {
         fallenEthar* opponent = new fallenEthar();
         BattleDriver<fallenEthar>* battle = new BattleDriver<fallenEthar>(hero, opponent);
         battle->startBattle();
+        delete opponent;
+        delete battle;
     }
     else if(enemySelection == 3) {
         VoidWalker* opponent = new VoidWalker();
         BattleDriver<VoidWalker>* battle = new BattleDriver<VoidWalker>(hero, opponent);
         battle->startBattle();
+        delete opponent;
+        delete battle;
     }
     else if(enemySelection == 4) {
         Voidling* opponent = new Voidling();
         BattleDriver<Voidling>* battle = new BattleDriver<Voidling>(hero, opponent);
         battle->startBattle();
+        delete opponent;
+        delete battle;
     }
 }
 
@@ -394,16 +404,22 @@ void SpireDriver<T1>::miniBossRoom() {
         Ragnar* opponent = new Ragnar();
         BattleDriver<Ragnar>* battle = new BattleDriver<Ragnar>(hero, opponent);
         battle->startBattle();
+        delete opponent;
+        delete battle;
     }
     else if(currentSpireLevel == 15) {
         KaiSon* opponent = new KaiSon();
         BattleDriver<KaiSon>* battle = new BattleDriver<KaiSon>(hero, opponent);
         battle->startBattle();
+        delete opponent;
+        delete battle;
     }
     else if(currentSpireLevel == 20) {
         Dellio* opponent = new Dellio();
         BattleDriver<Dellio>* battle = new BattleDriver<Dellio>(hero, opponent);
         battle->startBattle();
+        delete opponent;
+        delete battle;
     }
 }
 
@@ -413,5 +429,7 @@ void SpireDriver<T1>::finalBossRoom() {
         Diallos* opponent = new Diallos();
         BattleDriver<Diallos>* battle = new BattleDriver<Diallos>(hero, opponent);
         battle->startBattle();
+        delete opponent;
+        delete battle;
     }
 }

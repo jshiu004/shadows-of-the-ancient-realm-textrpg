@@ -1,7 +1,7 @@
 #include "../header/Ragnar.hpp"
 
 Ragnar::Ragnar()
-    : EnemyCharacter("Ragnar", "Unruly Brother's Right Hand", 1500, 10, 20, 15, 15, 30 , 30) {}
+    : EnemyCharacter("Ragnar", "Unruly Brother's Right Hand", 125, 15, 5, 12, 5, 50 , 70) {}
 
 void Ragnar::overheat(UserCharacter& userChar) { 
     double damage = 2.5 + (this->getStrength() * 1.5) - userChar.getDefense();
